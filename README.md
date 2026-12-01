@@ -8,15 +8,15 @@ Welcome to the **Advent of Code 2026** private leaderboard for our team! This re
 |   Rank | Name                  |   Local Score |   Stars | 1                                                                            | 2   | 3   | 4   | 5   | 6   | 7   | 8   | 9   | 10   | 11   | 12   |
 |--------|-----------------------|---------------|---------|------------------------------------------------------------------------------|-----|-----|-----|-----|-----|-----|-----|-----|------|------|------|
 |      1 | Joe Pitts             |            20 |       2 | [★](https://github.com/TrueNorthIT/AdventOfCode/tree/joe-pitts/2026/day01)   | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·    | ·    | ·    |
-|      2 | Alex Radice           |             9 |       1 | [✩](https://github.com/TrueNorthIT/AdventOfCode/tree/alex-radice/2026/day01) | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·    | ·    | ·    |
-|      3 | samhatts              |             0 |       0 | ·                                                                            | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·    | ·    | ·    |
+|      2 | Alex Radice           |            18 |       2 | [★](https://github.com/TrueNorthIT/AdventOfCode/tree/alex-radice/2026/day01) | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·    | ·    | ·    |
+|      3 | kadable               |             0 |       0 | ·                                                                            | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·    | ·    | ·    |
 |      4 | Abbie Heelas          |             0 |       0 | ·                                                                            | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·    | ·    | ·    |
-|      5 | MHRGA                 |             0 |       0 | ·                                                                            | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·    | ·    | ·    |
-|      6 | chriswaters78         |             0 |       0 | ·                                                                            | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·    | ·    | ·    |
-|      7 | BPMichon              |             0 |       0 | ·                                                                            | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·    | ·    | ·    |
-|      8 | JCottrell-TrueNorthIT |             0 |       0 | ·                                                                            | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·    | ·    | ·    |
-|      9 | RichKelsey            |             0 |       0 | ·                                                                            | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·    | ·    | ·    |
-|     10 | kadable               |             0 |       0 | ·                                                                            | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·    | ·    | ·    |
+|      5 | RichKelsey            |             0 |       0 | ·                                                                            | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·    | ·    | ·    |
+|      6 | MHRGA                 |             0 |       0 | ·                                                                            | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·    | ·    | ·    |
+|      7 | chriswaters78         |             0 |       0 | ·                                                                            | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·    | ·    | ·    |
+|      8 | BPMichon              |             0 |       0 | ·                                                                            | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·    | ·    | ·    |
+|      9 | samhatts              |             0 |       0 | ·                                                                            | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·    | ·    | ·    |
+|     10 | JCottrell-TrueNorthIT |             0 |       0 | ·                                                                            | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·   | ·    | ·    | ·    |
 
 
 ## Achievements
@@ -25,8 +25,8 @@ Welcome to the **Advent of Code 2026** private leaderboard for our team! This re
 |-----------------------------------------------------------------------------------------------------------|-----------------------------------------------------------|-------------------------------------------------------------|
 | <details><summary>Polyglot 🤓</summary>Most distinct programming languages used.<br></details>             | <details><summary>Joe Pitts (1)</summary>Python</details> | <details><summary>Alex Radice (1)</summary>Python</details> |
 | <details><summary>Early Bird ⏰</summary>Fastest time to complete Star 1 after unlock.<br></details>       | Joe Pitts (1h 44m 58s)                                    | Alex Radice (4h 25m 43s)                                    |
-| <details><summary>You Are Gonna Need It 🛠️</summary>Fastest time between Star 1 and Star 2.<br></details> | Joe Pitts (1m 36s)                                        |                                                             |
-| <details><summary>Hackerman 💻</summary>Highest local score on the private leaderboard.<br></details>      | Joe Pitts (20)                                            | Alex Radice (9)                                             |
+| <details><summary>You Are Gonna Need It 🛠️</summary>Fastest time between Star 1 and Star 2.<br></details> | Joe Pitts (1m 36s)                                        | Alex Radice (1m 42s)                                        |
+| <details><summary>Hackerman 💻</summary>Highest local score on the private leaderboard.<br></details>      | Joe Pitts (20)                                            | Alex Radice (18)                                            |
 
 
 #### Golf Pro ⛳ (Manually Judged)
