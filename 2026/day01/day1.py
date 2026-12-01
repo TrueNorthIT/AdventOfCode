@@ -17,7 +17,22 @@ def part1():
             break
         mostvals.append(key)
     return math.prod(mostvals)
-        
+def part2():
+    inpcl=puzzleinput("input.txt")
+    inp = inpcl.getLineByLine()
+
+    intarray = inpcl.converttoint(inp)
+    mostdict = checkformost(intarray)
+    print(mostdict)
+    sorteddict = dict(sorted(mostdict.items(), key=lambda item: item[1],reverse=False))
+    print(sorteddict)
+    mostvals=[]
+    iterkeys = iter(sorteddict)
+    for key in iterkeys:
+        if len(mostvals)==3:
+            break
+        mostvals.append(key)
+    return math.prod(mostvals)
 
 
 def forgotproblem():
@@ -47,3 +62,4 @@ def checkformost(array):
     
         
 print(part1())
+print(part2())
