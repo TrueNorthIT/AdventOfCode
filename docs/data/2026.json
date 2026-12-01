@@ -1,44 +1,25 @@
 {
- "owner_id": 353270,
+ "day1_ts": 1796101200,
  "event": "2026",
- "num_days": 12,
  "members": {
-  "5785401": {
-   "local_score": 16,
-   "stars": 2,
-   "last_star_ts": 1796120106,
-   "completion_day_level": {
-    "1": {
-     "2": {
-      "star_index": 5,
-      "get_star_ts": 1796120106
-     },
-     "1": {
-      "star_index": 4,
-      "get_star_ts": 1796120022
-     }
-    }
-   },
-   "name": "kadable",
-   "id": 5785401
-  },
-  "5801545": {
-   "last_star_ts": 0,
-   "completion_day_level": {},
-   "id": 5801545,
-   "name": "Abbie Heelas",
+  "5156198": {
+   "name": "BPMichon",
    "local_score": 0,
-   "stars": 0
+   "id": 5156198,
+   "last_star_ts": 0,
+   "stars": 0,
+   "completion_day_level": {}
   },
   "4264967": {
-   "local_score": 14,
-   "stars": 2,
    "last_star_ts": 1796121003,
+   "local_score": 14,
+   "id": 4264967,
+   "name": "RichKelsey",
    "completion_day_level": {
     "1": {
      "1": {
-      "star_index": 6,
-      "get_star_ts": 1796120918
+      "get_star_ts": 1796120918,
+      "star_index": 6
      },
      "2": {
       "star_index": 7,
@@ -46,12 +27,67 @@
      }
     }
    },
-   "id": 4264967,
-   "name": "RichKelsey"
+   "stars": 2
+  },
+  "5785401": {
+   "last_star_ts": 1796120106,
+   "local_score": 16,
+   "id": 5785401,
+   "name": "kadable",
+   "completion_day_level": {
+    "1": {
+     "1": {
+      "star_index": 4,
+      "get_star_ts": 1796120022
+     },
+     "2": {
+      "star_index": 5,
+      "get_star_ts": 1796120106
+     }
+    }
+   },
+   "stars": 2
+  },
+  "1427047": {
+   "completion_day_level": {},
+   "stars": 0,
+   "local_score": 0,
+   "id": 1427047,
+   "name": "chriswaters78",
+   "last_star_ts": 0
+  },
+  "5801545": {
+   "name": "Abbie Heelas",
+   "id": 5801545,
+   "local_score": 0,
+   "last_star_ts": 0,
+   "completion_day_level": {},
+   "stars": 0
+  },
+  "4947218": {
+   "stars": 2,
+   "completion_day_level": {
+    "1": {
+     "1": {
+      "star_index": 2,
+      "get_star_ts": 1796117143
+     },
+     "2": {
+      "star_index": 3,
+      "get_star_ts": 1796117245
+     }
+    }
+   },
+   "local_score": 18,
+   "id": 4947218,
+   "name": "Alex Radice",
+   "last_star_ts": 1796117245
   },
   "5175448": {
-   "name": "MHRGA",
+   "last_star_ts": 1796121644,
    "id": 5175448,
+   "local_score": 5,
+   "name": "MHRGA",
    "completion_day_level": {
     "1": {
      "1": {
@@ -60,67 +96,41 @@
      }
     }
    },
-   "last_star_ts": 1796121644,
-   "stars": 1,
-   "local_score": 5
+   "stars": 1
   },
   "353270": {
+   "stars": 2,
+   "completion_day_level": {
+    "1": {
+     "2": {
+      "star_index": 1,
+      "get_star_ts": 1796107594
+     },
+     "1": {
+      "get_star_ts": 1796107498,
+      "star_index": 0
+     }
+    }
+   },
+   "id": 353270,
    "local_score": 20,
-   "stars": 2,
-   "last_star_ts": 1796107594,
-   "completion_day_level": {
-    "1": {
-     "1": {
-      "star_index": 0,
-      "get_star_ts": 1796107498
-     },
-     "2": {
-      "get_star_ts": 1796107594,
-      "star_index": 1
-     }
-    }
-   },
    "name": "Joe Pitts",
-   "id": 353270
+   "last_star_ts": 1796107594
   },
-  "1427047": {
-   "stars": 0,
+  "4472230": {
+   "name": "JCottrell-TrueNorthIT",
    "local_score": 0,
-   "id": 1427047,
-   "name": "chriswaters78",
-   "completion_day_level": {},
-   "last_star_ts": 0
-  },
-  "5156198": {
+   "id": 4472230,
+   "last_star_ts": 0,
    "stars": 0,
-   "local_score": 0,
-   "id": 5156198,
-   "name": "BPMichon",
-   "completion_day_level": {},
-   "last_star_ts": 0
-  },
-  "4947218": {
-   "id": 4947218,
-   "name": "Alex Radice",
-   "completion_day_level": {
-    "1": {
-     "2": {
-      "get_star_ts": 1796117245,
-      "star_index": 3
-     },
-     "1": {
-      "star_index": 2,
-      "get_star_ts": 1796117143
-     }
-    }
-   },
-   "last_star_ts": 1796117245,
-   "stars": 2,
-   "local_score": 18
+   "completion_day_level": {}
   },
   "5105599": {
    "name": "samhatts",
+   "local_score": 12,
    "id": 5105599,
+   "last_star_ts": 1796121777,
+   "stars": 2,
    "completion_day_level": {
     "1": {
      "1": {
@@ -132,21 +142,11 @@
       "get_star_ts": 1796121777
      }
     }
-   },
-   "last_star_ts": 1796121777,
-   "stars": 2,
-   "local_score": 12
-  },
-  "4472230": {
-   "stars": 0,
-   "local_score": 0,
-   "completion_day_level": {},
-   "last_star_ts": 0,
-   "id": 4472230,
-   "name": "JCottrell-TrueNorthIT"
+   }
   }
  },
- "day1_ts": 1796101200,
+ "num_days": 12,
+ "owner_id": 353270,
  "tn": {
   "branches": {
    "1427047": "christian-waters",
@@ -168,9 +168,9 @@
    4264967,
    5105599,
    5175448,
-   5801545,
-   1427047,
    5156198,
+   1427047,
+   5801545,
    4472230
   ],
   "achievements": [
@@ -183,6 +183,13 @@
       "value": "1",
       "langs": [
        "C#"
+      ]
+     },
+     {
+      "name": "Alex Radice",
+      "value": "1",
+      "langs": [
+       "Python"
       ]
      },
      {
@@ -200,7 +207,7 @@
       ]
      },
      {
-      "name": "Alex Radice",
+      "name": "samhatts",
       "value": "1",
       "langs": [
        "Python"
@@ -299,32 +306,21 @@
    "RichKelsey": [
     "C#"
    ],
+   "Alex Radice": [
+    "Python"
+   ],
    "MHRGA": [
     "C"
    ],
    "Joe Pitts": [
     "Python"
    ],
-   "Alex Radice": [
+   "samhatts": [
     "Python"
    ]
   },
   "series": {
-   "5785401": [
-    [
-     1796101200,
-     0
-    ],
-    [
-     1796120022,
-     8
-    ],
-    [
-     1796120106,
-     16
-    ]
-   ],
-   "5801545": [
+   "5156198": [
     [
      1796101200,
      0
@@ -342,6 +338,46 @@
     [
      1796121003,
      14
+    ]
+   ],
+   "5785401": [
+    [
+     1796101200,
+     0
+    ],
+    [
+     1796120022,
+     8
+    ],
+    [
+     1796120106,
+     16
+    ]
+   ],
+   "1427047": [
+    [
+     1796101200,
+     0
+    ]
+   ],
+   "5801545": [
+    [
+     1796101200,
+     0
+    ]
+   ],
+   "4947218": [
+    [
+     1796101200,
+     0
+    ],
+    [
+     1796117143,
+     9
+    ],
+    [
+     1796117245,
+     18
     ]
    ],
    "5175448": [
@@ -368,30 +404,10 @@
      20
     ]
    ],
-   "1427047": [
+   "4472230": [
     [
      1796101200,
      0
-    ]
-   ],
-   "5156198": [
-    [
-     1796101200,
-     0
-    ]
-   ],
-   "4947218": [
-    [
-     1796101200,
-     0
-    ],
-    [
-     1796117143,
-     9
-    ],
-    [
-     1796117245,
-     18
     ]
    ],
    "5105599": [
@@ -406,12 +422,6 @@
     [
      1796121777,
      12
-    ]
-   ],
-   "4472230": [
-    [
-     1796101200,
-     0
     ]
    ]
   }
