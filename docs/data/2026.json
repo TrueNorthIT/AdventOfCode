@@ -211,6 +211,13 @@
       ]
      },
      {
+      "name": "chriswaters78",
+      "value": "1",
+      "langs": [
+       "Excel"
+      ]
+     },
+     {
       "name": "Joe Pitts",
       "value": "1",
       "langs": [
@@ -341,6 +348,9 @@
    ],
    "MHRGA": [
     "C"
+   ],
+   "chriswaters78": [
+    "Excel"
    ],
    "Joe Pitts": [
     "Python"
