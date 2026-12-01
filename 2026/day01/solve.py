@@ -1,28 +1,33 @@
 import sys
 from pathlib import Path
+from collections import defaultdict
 from math import prod
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 from JoesAoCSolver import JoesAoCSolver
-from collections import Counter
 
+
+class Counter: 
+  def __init__(self, iterable):
+    self.data = defaultdict(int)
+    for item in iterable:
+      self.data[item] += 1
+
+  def most_common(self, n=None):
+    sorted_keys = sorted(self.data, key=self.data.__getitem__, reverse=True)    
+    return sorted_keys[:n]
+
+  def least_common(self, n=None):
+    sorted_keys = sorted(self.data, key=self.data.__getitem__)
+    return sorted_keys[:n]
 
 class Day01Solver(JoesAoCSolver):
 
     def parse_input(self):
-        return [
-            int(line)
-            for line in self.input_data.splitlines()
-        ]
+      return [int(line) for line in self.input_data.splitlines()]
     
-    def part1(self):
-      a = self.parse_input()
-      count =  Counter(a)
-      most_common = [n for n, _ in count.most_common(3)]
-      print(most_common)
-      
-
-      return prod(most_common)
+    def part1(self):  
+      return prod([n for n in Counter(self.parse_input()).most_common(3)])
 
     def part1_examples(self):
         return [
@@ -53,12 +58,8 @@ class Day01Solver(JoesAoCSolver):
         ]
 
     def part2(self):  
-      a = self.parse_input()
-      count =  Counter(a)
-      least_common = [n for n, _ in count.most_common()[:-4:-1]]
-      print(least_common)      
-
-      return prod(least_common)
+      return prod([n for n in Counter(self.parse_input()).least_common(3)])
+  
     
     def part2_examples(self):
         return [
@@ -92,5 +93,5 @@ class Day01Solver(JoesAoCSolver):
 if __name__ == "__main__":
     solver = Day01Solver()
     # solver.run("assertions")
-    solver.run("real")
-    # solver.benchmark(1000)
+    # solver.run("real")
+    solver.benchmark(10000)
