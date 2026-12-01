@@ -9,7 +9,14 @@ def part1(filename: str) -> int:
     return most_pop[0] * most_pop[1] * most_pop[2]
 
 def part2(filename: str) -> int:
-    pass
+    counts = dict()
+    for line in open(filename, 'r'):
+        line = line.rstrip()
+        if line and line != '\n':
+            counts[line] = counts[line] + 1 if line in counts else 1
+
+    most_pop = [count_item.key for idx, count_item in enumerate(sorted((CountItem(counts[x], int(x)) for x in counts.keys()), reverse=False)) if idx < 3]
+    return most_pop[0] * most_pop[1] * most_pop[2]
 
 class CountItem:
     def __init__(self, count: int, key: int):
