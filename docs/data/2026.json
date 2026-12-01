@@ -186,6 +186,13 @@
       ]
      },
      {
+      "name": "MHRGA",
+      "value": "1",
+      "langs": [
+       "C"
+      ]
+     },
+     {
       "name": "Joe Pitts",
       "value": "1",
       "langs": [
@@ -291,6 +298,9 @@
   "languages": {
    "RichKelsey": [
     "C#"
+   ],
+   "MHRGA": [
+    "C"
    ],
    "Joe Pitts": [
     "Python"
