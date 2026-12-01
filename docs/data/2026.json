@@ -1,56 +1,10 @@
 {
- "day1_ts": 1796101200,
+ "num_days": 12,
+ "event": "2026",
  "members": {
-  "5175448": {
-   "last_star_ts": 0,
-   "local_score": 0,
-   "id": 5175448,
-   "stars": 0,
-   "completion_day_level": {},
-   "name": "MHRGA"
-  },
-  "4947218": {
-   "last_star_ts": 0,
-   "local_score": 0,
-   "id": 4947218,
-   "stars": 0,
-   "completion_day_level": {},
-   "name": "Alex Radice"
-  },
-  "4472230": {
-   "completion_day_level": {},
-   "name": "JCottrell-TrueNorthIT",
-   "stars": 0,
-   "local_score": 0,
-   "last_star_ts": 0,
-   "id": 4472230
-  },
-  "1427047": {
-   "stars": 0,
-   "name": "chriswaters78",
-   "completion_day_level": {},
-   "id": 1427047,
-   "last_star_ts": 0,
-   "local_score": 0
-  },
-  "5156198": {
-   "last_star_ts": 0,
-   "local_score": 0,
-   "id": 5156198,
-   "stars": 0,
-   "completion_day_level": {},
-   "name": "BPMichon"
-  },
-  "5785401": {
-   "local_score": 0,
-   "last_star_ts": 0,
-   "id": 5785401,
-   "name": "kadable",
-   "completion_day_level": {},
-   "stars": 0
-  },
   "353270": {
    "name": "Joe Pitts",
+   "local_score": 20,
    "completion_day_level": {
     "1": {
      "2": {
@@ -64,38 +18,91 @@
     }
    },
    "stars": 2,
-   "id": 353270,
-   "local_score": 20,
-   "last_star_ts": 1796107594
+   "last_star_ts": 1796107594,
+   "id": 353270
   },
   "5105599": {
-   "last_star_ts": 0,
    "local_score": 0,
+   "name": "samhatts",
    "id": 5105599,
    "stars": 0,
    "completion_day_level": {},
-   "name": "samhatts"
+   "last_star_ts": 0
+  },
+  "5801545": {
+   "name": "Abbie Heelas",
+   "local_score": 0,
+   "completion_day_level": {},
+   "stars": 0,
+   "last_star_ts": 0,
+   "id": 5801545
+  },
+  "5175448": {
+   "completion_day_level": {},
+   "stars": 0,
+   "last_star_ts": 0,
+   "id": 5175448,
+   "name": "MHRGA",
+   "local_score": 0
+  },
+  "1427047": {
+   "name": "chriswaters78",
+   "local_score": 0,
+   "last_star_ts": 0,
+   "stars": 0,
+   "completion_day_level": {},
+   "id": 1427047
+  },
+  "4947218": {
+   "local_score": 9,
+   "name": "Alex Radice",
+   "id": 4947218,
+   "stars": 1,
+   "completion_day_level": {
+    "1": {
+     "1": {
+      "get_star_ts": 1796117143,
+      "star_index": 2
+     }
+    }
+   },
+   "last_star_ts": 1796117143
+  },
+  "5156198": {
+   "id": 5156198,
+   "last_star_ts": 0,
+   "stars": 0,
+   "completion_day_level": {},
+   "local_score": 0,
+   "name": "BPMichon"
+  },
+  "4472230": {
+   "name": "JCottrell-TrueNorthIT",
+   "local_score": 0,
+   "stars": 0,
+   "completion_day_level": {},
+   "last_star_ts": 0,
+   "id": 4472230
   },
   "4264967": {
    "stars": 0,
    "completion_day_level": {},
-   "name": "RichKelsey",
-   "id": 4264967,
    "last_star_ts": 0,
+   "id": 4264967,
+   "name": "RichKelsey",
    "local_score": 0
   },
-  "5801545": {
-   "stars": 0,
-   "name": "Abbie Heelas",
-   "completion_day_level": {},
+  "5785401": {
    "last_star_ts": 0,
-   "local_score": 0,
-   "id": 5801545
+   "completion_day_level": {},
+   "stars": 0,
+   "id": 5785401,
+   "name": "kadable",
+   "local_score": 0
   }
  },
  "owner_id": 353270,
- "event": "2026",
- "num_days": 12,
+ "day1_ts": 1796101200,
  "tn": {
   "branches": {
    "1427047": "christian-waters",
@@ -110,15 +117,15 @@
   },
   "order": [
    353270,
-   5175448,
    4947218,
-   4472230,
+   5105599,
+   5801545,
+   5175448,
    1427047,
    5156198,
-   5785401,
-   5105599,
+   4472230,
    4264967,
-   5801545
+   5785401
   ],
   "achievements": [
    {
@@ -127,6 +134,13 @@
     "entries": [
      {
       "name": "Joe Pitts",
+      "value": "1",
+      "langs": [
+       "Python"
+      ]
+     },
+     {
+      "name": "Alex Radice",
       "value": "1",
       "langs": [
        "Python"
@@ -141,6 +155,10 @@
      {
       "name": "Joe Pitts",
       "value": "1h 44m 58s"
+     },
+     {
+      "name": "Alex Radice",
+      "value": "4h 25m 43s"
      }
     ]
    },
@@ -161,6 +179,10 @@
      {
       "name": "Joe Pitts",
       "value": "20"
+     },
+     {
+      "name": "Alex Radice",
+      "value": "9"
      }
     ]
    }
@@ -168,45 +190,12 @@
   "languages": {
    "Joe Pitts": [
     "Python"
+   ],
+   "Alex Radice": [
+    "Python"
    ]
   },
   "series": {
-   "5175448": [
-    [
-     1796101200,
-     0
-    ]
-   ],
-   "4947218": [
-    [
-     1796101200,
-     0
-    ]
-   ],
-   "4472230": [
-    [
-     1796101200,
-     0
-    ]
-   ],
-   "1427047": [
-    [
-     1796101200,
-     0
-    ]
-   ],
-   "5156198": [
-    [
-     1796101200,
-     0
-    ]
-   ],
-   "5785401": [
-    [
-     1796101200,
-     0
-    ]
-   ],
    "353270": [
     [
      1796101200,
@@ -227,13 +216,53 @@
      0
     ]
    ],
+   "5801545": [
+    [
+     1796101200,
+     0
+    ]
+   ],
+   "5175448": [
+    [
+     1796101200,
+     0
+    ]
+   ],
+   "1427047": [
+    [
+     1796101200,
+     0
+    ]
+   ],
+   "4947218": [
+    [
+     1796101200,
+     0
+    ],
+    [
+     1796117143,
+     9
+    ]
+   ],
+   "5156198": [
+    [
+     1796101200,
+     0
+    ]
+   ],
+   "4472230": [
+    [
+     1796101200,
+     0
+    ]
+   ],
    "4264967": [
     [
      1796101200,
      0
     ]
    ],
-   "5801545": [
+   "5785401": [
     [
      1796101200,
      0
