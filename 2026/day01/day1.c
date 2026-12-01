@@ -6,6 +6,11 @@ int is_more(int count, int number, int current_count, int current_number)
     return count > current_count || (count == current_count && number > current_number);
 }
 
+int is_less(int not_count, int number, int current_count, int current_number)
+{
+    return not_count > current_count || (not_count == current_count && number < current_number);
+}
+
 int main()
 {
     FILE *file = fopen("input.txt", "r");
@@ -54,14 +59,25 @@ int main()
     int most_count = 0;
     int second_most_count = 0;
     int third_most_count = 0;
+    int least = 0;
+    int second_least = 0;
+    int third_least = 0;
+    int least_count = 0;
+    int second_least_count = 0;
+    int third_least_count = 0;
     for (int j = 0; j < unique_count; j++)
     {
+        int not_count = 0;
         int count = 0;
         for (int k = 0; k < i; k++)
         {
             if (number_list[k] == unique_numbers[j])
             {
                 count++;
+            }
+            else
+            {
+                not_count++;
             }
         }
         if (is_more(count, unique_numbers[j], most_count, most))
@@ -85,6 +101,28 @@ int main()
             third_most = unique_numbers[j];
             third_most_count = count;
         }
+        if (is_less(not_count, unique_numbers[j], least_count, least))
+        {
+            third_least_count = second_least_count;
+            second_least_count = least_count;
+            least_count = not_count;
+            third_least = second_least;
+            second_least = least;
+            least = unique_numbers[j];
+        }
+        else if (is_less(not_count, unique_numbers[j], second_least_count, second_least))
+        {
+            third_least_count = second_least_count;
+            second_least_count = not_count;
+            third_least = second_least;
+            second_least = unique_numbers[j];
+        }
+        else if (is_less(not_count, unique_numbers[j], third_least_count, third_least))
+        {
+            third_least = unique_numbers[j];
+            third_least_count = not_count;
+        }
     }
     printf("Product of the three most common numbers: %d\n", most * second_most * third_most);
+    printf("Product of the three least common numbers: %d\n", least * second_least * third_least);
 }
