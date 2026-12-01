@@ -298,6 +298,8 @@ __pycache__/
 *.o
 
 input*.txt
+i.txt
+i
 Day01/i
 /2025/day01/csharp/i
 
