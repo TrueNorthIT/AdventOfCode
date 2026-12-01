@@ -1,74 +1,101 @@
 {
- "owner_id": 353270,
+ "num_days": 12,
  "members": {
-  "1427047": {
-   "id": 1427047,
-   "stars": 0,
-   "completion_day_level": {},
-   "name": "chriswaters78",
-   "last_star_ts": 0,
-   "local_score": 0
-  },
-  "5105599": {
-   "last_star_ts": 0,
-   "local_score": 0,
-   "name": "samhatts",
-   "completion_day_level": {},
-   "id": 5105599,
-   "stars": 0
-  },
-  "5156198": {
-   "name": "BPMichon",
-   "last_star_ts": 0,
-   "local_score": 0,
-   "id": 5156198,
-   "stars": 0,
-   "completion_day_level": {}
-  },
   "4947218": {
-   "name": "Alex Radice",
-   "last_star_ts": 0,
+   "stars": 0,
    "local_score": 0,
    "id": 4947218,
-   "stars": 0,
-   "completion_day_level": {}
-  },
-  "4264967": {
-   "local_score": 0,
-   "last_star_ts": 0,
-   "name": "RichKelsey",
+   "name": "Alex Radice",
    "completion_day_level": {},
+   "last_star_ts": 0
+  },
+  "5105599": {
+   "local_score": 0,
    "stars": 0,
-   "id": 4264967
+   "last_star_ts": 0,
+   "completion_day_level": {},
+   "name": "samhatts",
+   "id": 5105599
   },
   "4472230": {
-   "completion_day_level": {},
-   "id": 4472230,
-   "stars": 0,
-   "last_star_ts": 0,
    "local_score": 0,
-   "name": "JCottrell-TrueNorthIT"
+   "stars": 0,
+   "id": 4472230,
+   "name": "JCottrell-TrueNorthIT",
+   "last_star_ts": 0,
+   "completion_day_level": {}
+  },
+  "5156198": {
+   "id": 5156198,
+   "name": "BPMichon",
+   "last_star_ts": 0,
+   "completion_day_level": {},
+   "local_score": 0,
+   "stars": 0
   },
   "5175448": {
-   "completion_day_level": {},
-   "id": 5175448,
    "stars": 0,
-   "last_star_ts": 0,
    "local_score": 0,
-   "name": "MHRGA"
+   "name": "MHRGA",
+   "id": 5175448,
+   "completion_day_level": {},
+   "last_star_ts": 0
   },
   "353270": {
+   "local_score": 20,
+   "stars": 2,
+   "last_star_ts": 1796107594,
+   "completion_day_level": {
+    "1": {
+     "1": {
+      "get_star_ts": 1796107498,
+      "star_index": 0
+     },
+     "2": {
+      "get_star_ts": 1796107594,
+      "star_index": 1
+     }
+    }
+   },
    "name": "Joe Pitts",
-   "last_star_ts": 0,
+   "id": 353270
+  },
+  "1427047": {
    "local_score": 0,
-   "id": 353270,
    "stars": 0,
+   "name": "chriswaters78",
+   "id": 1427047,
+   "last_star_ts": 0,
    "completion_day_level": {}
+  },
+  "5785401": {
+   "stars": 0,
+   "local_score": 0,
+   "completion_day_level": {},
+   "last_star_ts": 0,
+   "id": 5785401,
+   "name": "kadable"
+  },
+  "5801545": {
+   "name": "Abbie Heelas",
+   "id": 5801545,
+   "last_star_ts": 0,
+   "completion_day_level": {},
+   "local_score": 0,
+   "stars": 0
+  },
+  "4264967": {
+   "last_star_ts": 0,
+   "completion_day_level": {},
+   "id": 4264967,
+   "name": "RichKelsey",
+   "local_score": 0,
+   "stars": 0
   }
  },
- "num_days": 12,
- "event": "2026",
  "day1_ts": 1796101200,
+ "event": "2026",
+ "owner_id": 353270,
  "tn": {
   "branches": {
    "1427047": "christian-waters",
@@ -82,40 +109,69 @@
    "5175448": "muhamad-hewa-rahim"
   },
   "order": [
-   1427047,
-   5105599,
-   5156198,
+   353270,
    4947218,
-   4264967,
+   5105599,
    4472230,
+   5156198,
    5175448,
-   353270
+   1427047,
+   5785401,
+   5801545,
+   4264967
   ],
   "achievements": [
    {
     "title": "Polyglot 🤓",
     "description": "Most distinct programming languages used.",
-    "entries": []
+    "entries": [
+     {
+      "name": "Joe Pitts",
+      "value": "1",
+      "langs": [
+       "Python"
+      ]
+     }
+    ]
    },
    {
     "title": "Early Bird ⏰",
     "description": "Fastest time to complete Star 1 after unlock.",
-    "entries": []
+    "entries": [
+     {
+      "name": "Joe Pitts",
+      "value": "1h 44m 58s"
+     }
+    ]
    },
    {
     "title": "You Are Gonna Need It 🛠️",
     "description": "Fastest time between Star 1 and Star 2.",
-    "entries": []
+    "entries": [
+     {
+      "name": "Joe Pitts",
+      "value": "1m 36s"
+     }
+    ]
    },
    {
     "title": "Hackerman 💻",
     "description": "Highest local score on the private leaderboard.",
-    "entries": []
+    "entries": [
+     {
+      "name": "Joe Pitts",
+      "value": "20"
+     }
+    ]
    }
   ],
-  "languages": {},
+  "languages": {
+   "Joe Pitts": [
+    "Python"
+   ]
+  },
   "series": {
-   "1427047": [
+   "4947218": [
     [
      1796101200,
      0
@@ -127,25 +183,13 @@
      0
     ]
    ],
-   "5156198": [
-    [
-     1796101200,
-     0
-    ]
-   ],
-   "4947218": [
-    [
-     1796101200,
-     0
-    ]
-   ],
-   "4264967": [
-    [
-     1796101200,
-     0
-    ]
-   ],
    "4472230": [
+    [
+     1796101200,
+     0
+    ]
+   ],
+   "5156198": [
     [
      1796101200,
      0
@@ -158,6 +202,38 @@
     ]
    ],
    "353270": [
+    [
+     1796101200,
+     0
+    ],
+    [
+     1796107498,
+     10
+    ],
+    [
+     1796107594,
+     20
+    ]
+   ],
+   "1427047": [
+    [
+     1796101200,
+     0
+    ]
+   ],
+   "5785401": [
+    [
+     1796101200,
+     0
+    ]
+   ],
+   "5801545": [
+    [
+     1796101200,
+     0
+    ]
+   ],
+   "4264967": [
     [
      1796101200,
      0
