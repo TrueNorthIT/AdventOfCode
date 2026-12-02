@@ -308,6 +308,14 @@
     "description": "Most distinct programming languages used.",
     "entries": [
      {
+      "name": "Alex Radice",
+      "value": "2",
+      "langs": [
+       "Python",
+       "XSLT"
+      ]
+     },
+     {
       "name": "BPMichon",
       "value": "2",
       "langs": [
@@ -339,13 +347,6 @@
      },
      {
       "name": "Joe Pitts",
-      "value": "1",
-      "langs": [
-       "Python"
-      ]
-     },
-     {
-      "name": "Alex Radice",
       "value": "1",
       "langs": [
        "Python"
@@ -548,6 +549,10 @@
    }
   ],
   "languages": {
+   "Alex Radice": [
+    "Python",
+    "XSLT"
+   ],
    "BPMichon": [
     "F#",
     "Python"
@@ -563,9 +568,6 @@
     "Python"
    ],
    "Joe Pitts": [
-    "Python"
-   ],
-   "Alex Radice": [
     "Python"
    ],
    "RichKelsey": [
