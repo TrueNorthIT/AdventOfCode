@@ -47,7 +47,8 @@ EXT_TO_LANG = {
     ".sh": "Bash",
     ".asm": "Assembly",
     ".powerautomate": "PowerAutomate",
-    ".gd": "Godot"
+    ".gd": "Godot",
+    ".sb3": "Scratch"
 }
 
 
