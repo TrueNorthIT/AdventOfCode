@@ -24,9 +24,37 @@ def distancetonext(currentposition,newposition):
     return modval
 
 
-
+def part2():
+    puzinp=puzzleinput("input.txt")
+    inp = puzinp.getFullFile()
+    overalldistance=0
+    currentposition='r'
+    repeatstring="roygbv"
+    exclude=[]
+    for string in repeatstring:
+        newbig= newbiggest(currentposition,exclude)
+        exclude.append(newbig[1])
+        numberof = inp.count(newbig[1])
+        if numberof==0:
+            continue
+        overalldistance+=newbig[0]+6*(numberof-1)
+        currentposition=newbig[1]
+    return overalldistance
+        
+def newbiggest(currentposition,exclude):
+    repeatstring="roygbv"
+    longestdistance=0
+    newposition=''
+    for string in repeatstring:
+        if string in exclude:
+            continue
+        distanceto=distancetonext(currentposition,string)
+        if distanceto>longestdistance:
+            longestdistance=distanceto
+            newposition=string
+    return longestdistance,newposition
     
     
 
-print(part1())
+print(part2())
     
