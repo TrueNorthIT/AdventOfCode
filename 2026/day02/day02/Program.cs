@@ -1,0 +1,1 @@
+﻿return File.ReadAllText("i").CountBy(ch=>ch).Sum(k=>k.Value)*6-5;
