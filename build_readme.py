@@ -42,6 +42,8 @@ EXT_TO_LANG = {
     ".vb": "VB.NET",
     ".vbs": "VBScript",
     ".xslt": "XSLT",
+    ".xsl": "XSLT",
+    ".lua": "Lua",
     ".sh": "Bash",
     ".asm": "Assembly",
     ".powerautomate": "PowerAutomate",
