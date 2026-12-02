@@ -51,7 +51,44 @@ def part1(text: str) -> int:
 
 def part2(text: str) -> int:
     lines = text.splitlines()
-    return 0
+
+    dict = defaultdict()
+    
+    ## Constructs our Dictionary
+    for x in lines:
+        key = str(x)
+
+        if key in dict:
+            dict.update({key:dict[key]+1})
+        else:
+            dict.setdefault(x,1)
+
+    ## print(dict)
+    ## Gets our 3 largest numbers and multiplies them
+    total = 1
+
+    dict_values: list = list(dict.values())
+
+    dict_items: list = list(dict.items())
+    
+    # values = list(counts.values())     
+    # pairs = list(counts.items())
+
+    print(dict_values)
+    dict_values.sort()
+    dict_items_sorted = sorted(dict_items,key=itemgetter(1))
+    dict_items_sorted.reverse()
+    ## Source-- https://www.geeksforgeeks.org/python/python-sort-list-according-second-element-sublist/
+    ## Literaly never heard of this itemgetter poo
+
+    for i in range(3):
+        item = dict_items_sorted.pop()[0]
+        total = total * int(item)
+        ## Multiply total by the highest number and remove it from dict
+
+    return total
+    
+    
 
 
 def read(name: str) -> str:
