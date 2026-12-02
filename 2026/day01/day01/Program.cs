@@ -1,1 +1,1 @@
-﻿int[] s=[..File.ReadAllLines("i").CountBy(i=>i).OrderBy(g=>g.Value).Select(g=>int.Parse(g.Key))];throw new($"{(s[^1]*s[^2]*s[^3],s[0]*s[1]*s[2])}");
+﻿int[]s=[..File.ReadAllLines("i").CountBy(i=>i).OrderBy(g=>g.Value).Select(g=>int.Parse(g.Key))];throw new(""+(s[^1]*s[^2]*s[^3],s[0]*s[1]*s[2]));
