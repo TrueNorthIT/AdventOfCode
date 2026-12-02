@@ -14,6 +14,15 @@ function NumberOf(table, key)
     return appearances
 end
 
+function table.contains(table, element)
+    for _, value in pairs(table) do
+        if value == element then
+            return true
+        end
+    end
+    return false
+end
+
 --Puzzle 1
 function Puzzle1()
     local mostRecurring = {0,0,0,0,0,0}
@@ -50,10 +59,25 @@ function Puzzle1()
             end
         end
     end
-
-    return mostRecurring
 end
 
-puzzle1 = Puzzle1()
+--Puzzle 2
+function Puzzle2()
+    local tableOfIdsAndCounts = {}
 
-print(puzzle1[4] * puzzle1[5] * puzzle1[6])
+    for _,v in pairs(ids) do
+        local timesRecurred = NumberOf(ids,v)
+
+        if table.contains(tableOfIdsAndCounts, v) then
+            goto continue
+        end
+        table.insert(tableOfIdsAndCounts, {id = v, count = timesRecurred})
+        ::continue::
+    end
+
+    table.sort(tableOfIdsAndCounts, function(a, b) return a.count > b.count end)
+
+    return tableOfIdsAndCounts[#tableOfIdsAndCounts].id * tableOfIdsAndCounts[#tableOfIdsAndCounts - 1].id * tableOfIdsAndCounts[#tableOfIdsAndCounts - 2].id
+end
+
+print (Puzzle2())
