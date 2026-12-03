@@ -30,32 +30,53 @@ int main()
         map[i] = malloc(rows * sizeof(char));
     }
     rewind(file);
-    while(!feof(file))
+    for (int i = 0; i < rows; i++)
     {
-        for (int i = 0; i < rows; i++)
+        fgets(buffer, sizeof(buffer), file);
+        for (int j = 0; j < cols; j++)
         {
-            fgets(buffer, sizeof(buffer), file);
-            for (int j = 0; j < cols; j++)
-            {
-                map[j][i] = buffer[j];
-            }
+            map[j][i] = buffer[j];
         }
     }
     int numberOfSquares = 0;
+    int limit = (rows < cols ? rows : cols) - 1;
     for (int i = 0; i < rows; i++)
     {
         for (int j = 0; j < cols; j++)
         {
             if (map[j][i] == '#')
             {
-                int k = 1;
-                while ((j + k < cols) && (i + k < rows))
+                for (int dx = -limit; dx <= limit; dx++)
                 {
-                    if (map[j + k][i + k] == '#' && map[j + k][i] == '#' && map[j][i + k] == '#')
+                    for (int dy = -limit; dy <= limit; dy++)
                     {
-                        numberOfSquares++;
+                        if (dx == 0 && dy == 0)
+                        {
+                            continue;
+                        }
+                        int x1 = j + dx;
+                        int y1 = i + dy;
+                        int x2 = j - dy;
+                        int y2 = i + dx;
+                        int x3 = j + dx - dy;
+                        int y3 = i + dy + dx;
+                        if (x1 < 0 || x1 >= cols || y1 < 0 || y1 >= rows ||
+                            x2 < 0 || x2 >= cols || y2 < 0 || y2 >= rows ||
+                            x3 < 0 || x3 >= cols || y3 < 0 || y3 >= rows)
+                        {
+                            continue;
+                        }
+                        if (i > y1 || (i == y1 && j > x1) ||
+                            i > y2 || (i == y2 && j > x2) ||
+                            i > y3 || (i == y3 && j > x3))
+                        {
+                            continue;
+                        }
+                        if (map[x1][y1] == '#' && map[x2][y2] == '#' && map[x3][y3] == '#')
+                        {
+                            numberOfSquares++;
+                        }
                     }
-                    k++;
                 }
             }
         }
