@@ -32,18 +32,18 @@ class Day03Solver(JoesAoCSolver):
         # Each square gets found once per side, the set dedupes them
         squares = set()
         for t1, t2, (dx, dy) in deltas:
-          # grid aligned squares only have horizontal or vertical sides
-          if grid_aligned and dx != 0 and dy != 0:
-              continue
-          x1, y1 = t1
-          x2, y2 = t2
+            # grid aligned squares only have horizontal or vertical sides
+            if grid_aligned and dx != 0 and dy != 0:
+                continue
+            x1, y1 = t1
+            x2, y2 = t2
 
-          square_a = (t1, t2, (x1 - dy, y1 + dx), (x2 - dy, y2 + dx))
-          square_b = (t1, t2, (x1 + dy, y1 - dx), (x2 + dy, y2 - dx))
+            square_a = (t1, t2, (x1 - dy, y1 + dx), (x2 - dy, y2 + dx))
+            square_b = (t1, t2, (x1 + dy, y1 - dx), (x2 + dy, y2 - dx))
 
-          for corners in (square_a, square_b):
-              if all(c in trees for c in corners):
-                  squares.add(tuple(sorted(corners)))
+            for corners in (square_a, square_b):
+                if all(c in trees for c in corners):
+                    squares.add(tuple(sorted(corners)))
 
         return len(squares)
 
