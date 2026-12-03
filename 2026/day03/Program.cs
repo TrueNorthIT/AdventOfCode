@@ -16,29 +16,20 @@ bool valid(Complex c) => c.Real >= 0 && c.Real < R && c.Imaginary >= 0 && c.Imag
 int p2 = 0;
 for (int r = 0; r < R; r++)
     for (int c = 0; c < C; c++)
-    {
-        //generate all vectors right and down from our starting point (each square has exactly one side like this)
-        //succesive points are found by rotating the vector 90 degrees and adding to the last corner
-        for (int vr = 1; vr < R; vr++)
-            for (int vc = 0; vc < C; vc++)
+        //generate all vectors right and down from our starting point
+        //(each square has exactly one side like this with a +'ve vr)
+        //successive points are found by rotating the vector 90 degrees and adding to the last corner
+        for (int vr = 1; vr < R - r; vr++)
+            for (int vc = 0; vc < C - c; vc++)
             {
-                if (vr == vc && vr == 0)
-                    continue;
+                var s = new Complex(vr, vc);
+                var c1 = new Complex(r, c);
+                var c2 = c1 + s;
+                var c3 = c2 + s * new Complex(0, 1);
+                var c4 = c3 - s;
 
-                var v = new Complex(vr, vc);
-                var i = new Complex(0, 1);
-                var s1 = new Complex(r, c);
-                var s2 = s1 + v*i;
-                var s3 = s2 + v * i * i;
-                var s4 = s3 + v * i * i * i;
-
-                var corners = new[] { s1, s2, s3, s4 };
-                if (!corners.All(valid))
-                    continue;
-
-                if (corners.All(c => grid[(int)c.Real][(int)c.Imaginary] == '#'))
+                if (new[] { c1, c2, c3, c4 }.All(c => valid(c) && grid[(int)c.Real][(int)c.Imaginary] == '#'))
                     p2++;
             }
-    }
 
 Console.WriteLine($"Part 2: {p2}");
