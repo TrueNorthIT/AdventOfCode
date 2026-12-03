@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Run current Java file",
+            "request": "launch",
+            "mainClass": "${file}",
+            "cwd": "${fileDirname}"
+        }
+    ]
+}
