@@ -9,7 +9,7 @@ class Day02Solver(JoesAoCSolver):
     def parse_input(self):
       return  list(self.input_data)
     
-    def part1(self):  
+    def part1(self):
 
       sequence = "roygbv"
 
@@ -107,7 +107,7 @@ class Day02Solver(JoesAoCSolver):
       current_waypoint = "r"
       while any(possible_waypoints.values()):
         farthest_colour = max(
-          ["r", "o", "y", "g", "b", "v"],
+          possible_waypoints.keys(),
           key=lambda c: colour_to_colour_distances[current_waypoint][c] if possible_waypoints[c] else -1
         )
         total_distance += colour_to_colour_distances[current_waypoint][farthest_colour]
@@ -127,6 +127,6 @@ class Day02Solver(JoesAoCSolver):
 
 if __name__ == "__main__":
     solver = Day02Solver()
-    # solver.run("assertions")
+    solver.run("assertions")
     # solver.run("real")
-    solver.benchmark(10000)
+    # solver.benchmark(10000)

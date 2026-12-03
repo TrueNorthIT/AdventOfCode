@@ -2,7 +2,7 @@ import time
 from pathlib import Path
 from typing import Optional, Any, List, Tuple, Callable
 import inspect
-from prettytable import PrettyTable
+from prettytable import PrettyTable, TableStyle
 from colorama import Fore, Style, init
 
 # Initialize colorama for cross-platform color support
@@ -100,6 +100,7 @@ class JoesAoCSolver:
                 return value * 1e9, "ns"
 
         table = PrettyTable()
+        table.set_style(TableStyle.MARKDOWN)
         table.field_names = [
             "Part",
             "Avg Time",
@@ -115,11 +116,20 @@ class JoesAoCSolver:
             p95 = statistics.quantiles(timings, n=100)[94]
             p99 = statistics.quantiles(timings, n=100)[98]
 
+            _, unit = adjust_units(avg_time)
+
             # Adjust units
-            avg_time, unit = adjust_units(avg_time)
-            median_time, _ = adjust_units(median_time)
-            p95, _ = adjust_units(p95)
-            p99, _ = adjust_units(p99)
+            scale = {
+                "s": 1,
+                "ms": 1e3,
+                "µs": 1e6,
+                "ns": 1e9,
+            }[unit]
+
+            avg_time *= scale
+            median_time *= scale
+            p95 *= scale
+            p99 *= scale
 
             table.add_row(
                 [
