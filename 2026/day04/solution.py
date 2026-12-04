@@ -79,3 +79,6 @@ print(min_instructions_example)
 print(reduce(lambda result, cur: result + cur, [len(x) for x in min_instructions_example]))
 
 print(reduce(lambda result, cur: result + cur, [len(x) for x in min_instructions]))
+
+min_instructions_pt2 = get_min_instructions(["".join(get_barcodes())])
+print (len(min_instructions_pt2[0]))
