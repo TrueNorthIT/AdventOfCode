@@ -6,9 +6,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Include="input.txt">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
     <None Include="example.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
