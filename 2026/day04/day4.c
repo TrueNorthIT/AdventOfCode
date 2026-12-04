@@ -44,12 +44,15 @@ int main()
         perror("Error opening file");
         return 1;
     }
+    char *full_barcode = malloc(100 * sizeof(char));
     char barcode[100];
     int total_instructions = 0;
     while (fgets(barcode, sizeof(barcode), file) != NULL)
     {
+        full_barcode = realloc(full_barcode, (strlen(full_barcode) + strlen(barcode) + 1) * sizeof(char));
         barcode[strcspn(barcode, "\n")] = '\0';
-        total_instructions += min_instructions(barcode, strlen(barcode));
+        strcat(full_barcode, barcode);
     }
+    total_instructions += min_instructions(full_barcode, strlen(full_barcode));
     printf("%d\n", total_instructions);
 }
