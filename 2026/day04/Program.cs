@@ -1,33 +1,13 @@
-﻿var barcodes = File.ReadAllLines("input.txt").ToList();
-barcodes.Add(String.Join("", barcodes));
-
-List<int> solutions = [];
-foreach (var barcode in barcodes)
-{
-    for (int i = 0; i < barcode.Length; i++)
+﻿var barcodes = File.ReadAllLines("input.txt");
+int solve(string barcode) =>
+    Enumerable.Range(1, barcode.Length).First(i => 
     {
-        var instruction = barcode[0..(i+1)].ToArray();
-        for (int x = 0; x < int.MaxValue; x++)
-        {
-            for (int y = 0; y < instruction.Length; y++)
-            {
-                var offset = x * instruction.Length + y;
-                if (offset >= barcode.Length)
-                {
-                    solutions.Add(instruction.Length);
-                    goto found;
-                }
-                if (instruction[y] == '?')
-                {
-                    if (barcode[offset] != '?')
-                        instruction[y] = barcode[offset];
-                }
-                else if (barcode[offset] != '?' && instruction[y] != barcode[offset])
-                    goto next;
-            }
-        }
-    next:;
-    }
-found:;
-}
-Console.WriteLine($"P1: {solutions.Sum() - solutions.Last()}, P2: {solutions.Last()}");
+        var instr = barcode[0..i].ToArray();
+        for (var x = 0; x < barcode.Length; x++)
+            if (instr[x % i] == '?')
+                instr[x % i] = barcode[x];
+            else if (barcode[x] != '?' && instr[x % i] != barcode[x])
+                return false;
+        return true;
+    });
+Console.WriteLine((barcodes.Sum(solve), solve(String.Join("",barcodes))));
