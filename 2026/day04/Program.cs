@@ -1,4 +1,4 @@
-﻿var barcodes = File.ReadAllLines("input.txt");
+﻿var barcodes = File.ReadAllLines("input2.txt");
 
 int p1 = 0;
 foreach (var barcode in barcodes)
