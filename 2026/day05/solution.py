@@ -79,9 +79,38 @@ def part1(cmd_list):
     return reduce(lambda result, cur: result + cur, results)
 
 
+def part2(cmd_list:List[str]):
+    results = []
+    valid_cmds = cmd_list.copy()
+
+    microwave = Microwave()
+
+    while len(valid_cmds) > 0:
+        new_valid_cmds = []
+
+        for cmd in valid_cmds:
+            microwave.reset()
+
+            microwave.execute_all(cmd)
+
+            if microwave.cur_value in results:
+                continue
+
+            results.append(microwave.cur_value)
+
+            for cmd_addition in cmd_list:
+                new_valid_cmds.append(f"{cmd} {cmd_addition}")
+
+        valid_cmds = new_valid_cmds
+
+    return reduce(lambda result, cur: result + cur, results)
+
+
 if __name__ == "__main__":
 
     cmd_list = "[1] [*6] [8] [0->5] [/3] [oct] [bksp] [1->9] [*7]".split(" ")
     cmd_list_ex = "[9] [*9] [/2] [1->9] [oct] [bksp]".split(" ")
 
     print(part1(cmd_list))
+
+    print(part2(cmd_list))
