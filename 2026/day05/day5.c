@@ -51,48 +51,41 @@ int handle_input(char *input, int output)
     return output * scale + digits;
 }
 
-void explore(char **button_strings, int button_count, int presses_used, int output)
+void explore(char **button_strings, int button_count)
 {
-    static int *results = NULL;
-    static int result_count = 0;
-    static int result_capacity = 0;
-    int found = 0;
-    for (int i = 0; i < result_count; i++)
+    int queue[10000];
+    unsigned char seen[10000] = {0};
+    int head = 0;
+    int tail = 0;
+    seen[0] = 1;
+    queue[tail++] = 0;
+    while (head < tail)
     {
-        if (results[i] == output)
-        {
-            found = 1;
-            break;
-        }
-    }
-    if (!found)
-    {
-        if (result_count == result_capacity)
-        {
-            int new_capacity = result_capacity == 0 ? 16 : result_capacity * 2;
-            int *new_results = realloc(results, new_capacity * sizeof(*results));
-            results = new_results;
-            result_capacity = new_capacity;
-        }
-        results[result_count++] = output;
-    }
-    if (presses_used < 3)
-    {
+        int output = queue[head++];
         for (int i = 0; i < button_count; i++)
         {
-            int next_output = handle_input(button_strings[i], output);
-            explore(button_strings, button_count, presses_used + 1, next_output);
+            int candidate = handle_input(button_strings[i], output);
+            if (candidate >= 10000)
+            {
+                candidate = output;
+            }
+            int next_output = candidate;
+            if (!seen[next_output])
+            {
+                seen[next_output] = 1;
+                queue[tail++] = next_output;
+            }
         }
     }
-    if (presses_used == 0)
+    int sum = 0;
+    for (int output = 0; output < 10000; output++)
     {
-        long long sum = 0;
-        for (int i = 0; i < result_count; i++)
+        if (seen[output])
         {
-            sum += results[i];
+            sum += output;
         }
-        printf("%lld\n", sum);
     }
+    printf("%lld\n", sum);
 }
 
 int main()
@@ -117,5 +110,5 @@ int main()
         button_strings[button_count++] = token;
         token = strtok(NULL, "[]");
     }
-    explore(button_strings, button_count, 0, 0);
+    explore(button_strings, button_count);
 }
