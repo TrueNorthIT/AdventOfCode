@@ -1,11 +1,12 @@
 import math
 from queue import Queue
-from typing import List, Set, Tuple
+from typing import Callable, List, Set, Tuple
 
 
 type LightRelations = List[Set[int]]
-
 type SquareMatrix = List[List[int]]
+type Coordinates = Tuple[int, int]
+type Transformation = Callable[[Coordinates], Coordinates]
 
 def add_to_relations(light_relations: LightRelations, id_from: int, id_to: int):
     while len(light_relations) <= id_from:
@@ -49,7 +50,7 @@ def construct_square(relations: LightRelations) -> SquareMatrix:
 
     matrix: SquareMatrix = [[-1 for _ in range(size)] for _ in range(size)]
 
-    id_queue: Queue[tuple[int, tuple[int, int]]] = Queue()
+    id_queue: Queue[tuple[int, Coordinates]] = Queue()
 
     first_id = [len(x) for x in relations].index(2)
     id_queue.put((first_id, (0,0)))
@@ -63,7 +64,7 @@ def construct_square(relations: LightRelations) -> SquareMatrix:
         right_pos = (pos[0] + 1, pos[1])
         down_pos  = (pos[0],     pos[1] +1)
 
-        added_values: List[Tuple[int, Tuple[int, int]]] = []
+        added_values: List[Tuple[int, Coordinates]] = []
         
         if right_pos[0] < size and matrix[right_pos[1]][right_pos[0]] == -1:
             up_pos = (right_pos[0], right_pos[1] - 1)
@@ -90,9 +91,127 @@ def construct_square(relations: LightRelations) -> SquareMatrix:
 
     return matrix
 
+
+def apply_transformation(square: SquareMatrix, transformation: Transformation) -> SquareMatrix:
+    midpoint = len(square) // 2
+
+    matrix: SquareMatrix = [[-1 for _ in range(len(square))] for _ in range(len(square))]
+
+    for y in range(len(square)):
+        for x in range(len(square[y])):
+            new_x, new_y = transformation((x - midpoint, y - midpoint))
+            new_x += midpoint
+            new_y += midpoint
+
+            # print(f"{x},{y}", f"{new_x},{new_y}")
+
+            matrix[new_y][new_x] = square[y][x]
+
+    return matrix
+
+
+def find(square: SquareMatrix, value: int) -> Coordinates | None:
+    for y in range(len(square)):
+        for x in range(len(square)):
+            if square[y][x] == value:
+                return (x,y)
+
+    return None
+
+
+def get_orientation(square: SquareMatrix) -> List[int]:
+    return [
+        square[0][0],
+        square[0][len(square) - 1],
+        square[len(square) - 1][0],
+        square[len(square) - 1][len(square) - 1]
+    ]
+
+
+def orient(square: SquareMatrix, relative_coords: List[Coordinates], find_value: int) -> Tuple[SquareMatrix, Coordinates] | None:
+    transformations: List[Transformation] = [
+        lambda c: (c[1], -c[0]), # Rotate 90
+        lambda c: (-c[0], c[1])  # Flip horizontally
+    ]
+
+    spent_orientation: List[List[int]] = [get_orientation(square)]
+
+    transformation_queue: Queue[Tuple[SquareMatrix,Transformation]] = Queue()
+
+    for n in transformations:
+        transformation_queue.put((square, n))
+
+    attempt = 0
+
+    while not transformation_queue.empty():
+        attempt += 1
+        print(attempt)
+
+        matrix, transformation = transformation_queue.get()
+
+
+        new_matrix = apply_transformation(matrix, transformation)
+
+        # print(new_matrix)
+        orientation = get_orientation(new_matrix)
+
+        print(orientation)
+
+        complete = True
+
+        coord_1 = find(new_matrix, 1)
+
+        if coord_1 is None:
+            raise ValueError("1 should be in the matrix")
+
+        for n in range(len(relative_coords)):
+            coord_n = (coord_1[0] + relative_coordinates[n][0], coord_1[1] + relative_coordinates[n][1])
+
+            if coord_n[0] >= len(square) or coord_n[1] >= len(square) or\
+                new_matrix[coord_n[1]][coord_n[0]] != n + 2:
+                complete = False
+                break
+
+        if complete:
+            coord_value = find(new_matrix, find_value)
+
+            if coord_value is None:
+                raise ValueError("Cannot be complete and not find value")
+
+            return (new_matrix, (coord_value[0] - coord_1[0], coord_value[1] - coord_1[1]))
+
+        if orientation not in spent_orientation:
+            spent_orientation.append(orientation)
+
+            for n in transformations:
+                transformation_queue.put((new_matrix, n))
+
+    return None
+
+
+def get_coords(square: SquareMatrix) -> List[Coordinates | None]:
+    coords: List[Coordinates | None] = [None for _ in range(3)]
+
+    for y in range(len(square)):
+        for x in range(len(square[y])):
+            if square[y][x] != -1 and square[y][x] <= 3:
+                coords[square[y][x] - 1] = (x, y)
+
+    return coords
+
+
 use_example = False
 
 relations = load_relations("light relations example" if use_example else "relations")
+
+coordinates_example = [(11,20),(10,22),(12,20)]
+coordinates_puzzle  = [(47,30),(29,59),(56,35)]
+
+coordinates = coordinates_example if use_example else coordinates_puzzle
+
+relative_coordinates = [(coordinates[x][0] - coordinates[0][0], coordinates[x][1] - coordinates[0][1]) \
+                        for x in range(1, len(coordinates))]
+
 
 print([len(x) for x in relations].count(2))
 
@@ -104,3 +223,15 @@ sq_str = "\n".join(["-".join([str(y) for y in x]) for x in square])
 
 print(sq_str)
 print(square[pos][pos])
+
+print([find(square, x + 1) for x in range(3)])
+
+result = orient(square, relative_coordinates, 7 if use_example else 2026)
+
+if result is not None:
+    result_matrix, relative_pos = result
+
+    final_pos = (coordinates[0][0] + relative_pos[0], coordinates[0][1] + relative_pos[1])
+    print(final_pos)
+else:
+    print("Could not orient")
