@@ -1,6 +1,6 @@
 from queue import Queue
 import re
-from typing import Dict, List, Tuple
+from typing import Dict, List, Set, Tuple
 
 
 type Coordinate = Tuple[int, int]
@@ -11,6 +11,7 @@ class VolcanoExplorer:
         self._instruction_queue: Queue = Queue()
 
         self._positions: Dict[str, Coordinate] = {}
+        self._depends_on: Dict[str, Dict[str, Set[str]]] = {}
 
     def execute(self, instruction_set: List[str])->Coordinate | None:
         for ins in instruction_set:
@@ -23,13 +24,27 @@ class VolcanoExplorer:
 
             if result is not None:
                 self._positions[result[0]] = result[1]
-            else:
-                self._instruction_queue.put(cur_instruction)
-
-            if "SHOVEL" in self._positions.keys():
-                break
+                self.remove_dependencies(result[0])
 
         return self._positions["SHOVEL"] if "SHOVEL" in self._positions.keys() else None
+
+    def remove_dependencies(self, key: str):
+        if key in self._depends_on.keys():
+            self._depends_on.pop(key)
+
+        dependencies_to_remove = []
+        for k in self._depends_on:
+            for ins in self._depends_on[k]:
+                dependencies = self._depends_on[k][ins]
+                dependencies.discard(key)
+                if len(dependencies) == 0:
+                    self._instruction_queue.put(ins)
+                    dependencies_to_remove.append(k)
+                    break
+
+        for dep in dependencies_to_remove:
+            self._depends_on.pop(dep)
+
 
     def parse(self, instruction:str) -> Tuple[str, Coordinate] | None:
         simple_assign = re.match("([A-Z]+) is at (\\d+),(\\d+)", instruction)
@@ -50,9 +65,12 @@ class VolcanoExplorer:
                 return grps[0], new_pos
             elif grps[0] in self._positions.keys():
                 other_pos = self._positions[grps[0]]
-                new_pos = (other_pos[0] + int(grps[1]), other_pos[1] + int(grps[2]))
+                new_pos = (other_pos[0] - int(grps[1]), other_pos[1] - int(grps[2]))
 
                 return grps[3], new_pos
+            
+            self.add_dependence(grps[0], instruction, set([grps[3]]))
+            self.add_dependence(grps[3], instruction, set([grps[0]]))
 
         between = re.match("([A-Z]+) is between ([A-Z]+) and ([A-Z]+)", instruction)
 
@@ -79,12 +97,23 @@ class VolcanoExplorer:
 
                 pos_3 = (pos_1[0] * 2 - pos_2[0], pos_1[1] * 2 - pos_2[1]) 
 
-                return grps[2], pos_3
+                return grps[1], pos_3
 
+            self.add_dependence(grps[0], instruction, set([grps[1], grps[2]]))
+            self.add_dependence(grps[1], instruction, set([grps[0], grps[2]]))
+            self.add_dependence(grps[2], instruction, set([grps[0], grps[1]]))
 
         return None
 
+    def add_dependence(self, x:str, instruction:str, potential_dependencies: Set[str]):
+        dependencies = set(filter(lambda x: x not in self._positions.keys(), potential_dependencies))
 
+        if x not in self._depends_on.keys():
+            self._depends_on[x] = {}
+
+        self._depends_on[x][instruction] = dependencies
+
+        
 def get_puzzle_input(use_example:bool=False) -> List[str]:
     if use_example:
         example = """
@@ -110,10 +139,14 @@ def get_puzzle_input(use_example:bool=False) -> List[str]:
 if __name__ == "__main__":
     explorer = VolcanoExplorer()
 
-    puzzle = get_puzzle_input(True)
+    puzzle = get_puzzle_input(False)
 
     result = explorer.execute(puzzle)
     print(f"SHOVEL: {result}")
 
+    print(explorer._depends_on["X"])
+    print(explorer._depends_on["DTCGGQ"])
+    print(explorer._depends_on["JH"])
+    print(explorer._depends_on["TJ"])
 
     
