@@ -3,6 +3,7 @@
 #include <string.h>
 
 typedef struct Coordinates Coordinates;
+typedef struct LocationInstruction LocationInstruction;
 
 struct Coordinates
 {
@@ -11,50 +12,153 @@ struct Coordinates
     int y;
 };
 
-char* find_instruction(char** instructions, size_t instructions_count, const char* id)
+struct LocationInstruction
 {
-    for (size_t i = 0; i < instructions_count; i++)
-    {
-        char instruction_id[100];
-        sscanf(instructions[i], "%99s", instruction_id);
-        if (strcmp(instruction_id, id) == 0)
-        {
-            return instructions[i];
-        }
-    }
-    return NULL;
+    int type;
+    size_t location;
+    size_t first;
+    size_t second;
+    int x;
+    int y;
+};
+
+enum
+{
+    LOCATION_AT,
+    LOCATION_BETWEEN,
+    LOCATION_FROM
+};
+
+double abs_val(double val)
+{
+    return val < 0 ? -val : val;
 }
 
-Coordinates find_coordinates(char** instructions, char* instruction, size_t instructions_count, int is_shovel)
+size_t find_location_index(char **location_ids, size_t *location_count, char *id)
 {
-    if (strstr(instruction, "between") != NULL)
+    for (size_t i = 0; i < *location_count; i++)
     {
-        char first_id[100];
-        char second_id[100];
-        sscanf(instruction, "%*s %*s %*s %99s %*s %99s", first_id, second_id);
-        Coordinates first_coordinate = find_coordinates(instructions, find_instruction(instructions, instructions_count, first_id), instructions_count, 0);
-        Coordinates second_coordinate = find_coordinates(instructions, find_instruction(instructions, instructions_count, second_id), instructions_count, 0);
-        if (is_shovel)
+        if (strcmp(location_ids[i], id) == 0)
         {
-            return (Coordinates){.ID = '!', .x = (first_coordinate.x + second_coordinate.x) / 2, .y = (first_coordinate.y + second_coordinate.y) / 2};
+            return i;
         }
-        return (Coordinates){.ID = instruction[0], .x = (first_coordinate.x + second_coordinate.x) / 2, .y = (first_coordinate.y + second_coordinate.y) / 2};
     }
-    else if (strstr(instruction, "from") != NULL)
+    size_t index = *location_count;
+    strcpy(location_ids[index], id);
+    (*location_count)++;
+    return index;
+}
+
+LocationInstruction parse_instruction(char **location_ids, size_t *location_count, char *instruction)
+{
+    if(strstr(instruction, "at") != NULL)
     {
-        int offset_x;
-        int offset_y;
         char id[100];
-        sscanf(instruction, "%*s %*s %d,%d %*s %99s", &offset_x, &offset_y, id);
-        Coordinates from_coordinates = find_coordinates(instructions, find_instruction(instructions, instructions_count, id), instructions_count, 0);
-        return (Coordinates){.ID = instruction[0], .x = from_coordinates.x + offset_x, .y = from_coordinates.y + offset_y};
+        int x, y;
+        sscanf(instruction, "%s is at %d,%d", id, &x, &y);
+        size_t location_index = find_location_index(location_ids, location_count, id);
+        LocationInstruction loc_inst = {LOCATION_AT, location_index, 0, 0, x, y};
+        return loc_inst;
+    }
+    else if(strstr(instruction, "between") != NULL)
+    {
+        char id[100], first_id[100], second_id[100];
+        sscanf(instruction, "%s is between %s and %s", id, first_id, second_id);
+        size_t location_index = find_location_index(location_ids, location_count, id);
+        size_t first_index = find_location_index(location_ids, location_count, first_id);
+        size_t second_index = find_location_index(location_ids, location_count, second_id);
+        LocationInstruction loc_inst = {LOCATION_BETWEEN, location_index, first_index, second_index, 0, 0};
+        return loc_inst;
     }
     else
     {
-        int x;
-        int y;
-        sscanf(instruction, "%*s %*s %*s %d,%d", &x, &y);
-        return (Coordinates){.ID = instruction[0], .x = x, .y = y};
+        char id[100], source_id[100];
+        int x, y;
+        sscanf(instruction, "%s is %d,%d from %s", id, &x, &y, source_id);
+        size_t location_index = find_location_index(location_ids, location_count, id);
+        size_t source_index = find_location_index(location_ids, location_count, source_id);
+        LocationInstruction loc_inst = { LOCATION_FROM, location_index, source_index, 0, x, y };
+        return loc_inst;
+    }
+}
+
+void solve_locations(LocationInstruction *rules, size_t rule_count, size_t location_count, Coordinates *coordinates)
+{
+    size_t column_count = location_count + 2;
+    double *matrix = calloc(rule_count * (column_count), sizeof(double));
+    for (size_t i = 0; i < rule_count; i++)
+    {
+        size_t row = i * column_count;
+        if (rules[i].type == LOCATION_AT)
+        {
+            matrix[row + rules[i].location] += 1;
+            matrix[row + location_count] = rules[i].x;
+            matrix[row + location_count + 1] = rules[i].y;
+        }
+        else if (rules[i].type == LOCATION_BETWEEN)
+        {
+            matrix[row + rules[i].location] += 2;
+            matrix[row + rules[i].first] -= 1;
+            matrix[row + rules[i].second] -= 1;
+        }
+        else
+        {
+            matrix[row + rules[i].location] += 1;
+            matrix[row + rules[i].first] -= 1;
+            matrix[row + location_count] = rules[i].x;
+            matrix[row + location_count + 1] = rules[i].y;
+        }
+    }
+    size_t *pivot_columns = malloc(location_count * sizeof(*pivot_columns));
+    size_t pivot_row = 0;
+    for (size_t pivot_col = 0; pivot_col < location_count && pivot_row < rule_count; pivot_col++)
+    {
+        size_t selected_row = pivot_row;
+        for (size_t row = pivot_row + 1; row < rule_count; row++)
+        {
+            if (abs_val(matrix[row * column_count + pivot_col]) > abs_val(matrix[selected_row * column_count + pivot_col]))
+            {
+                selected_row = row;
+            }
+        }
+        if (abs_val(matrix[selected_row * column_count + pivot_col]) < 1e-9)
+        {
+            continue;
+        }
+        for (size_t col = 0; col < column_count; col++)
+        {
+            double temp = matrix[pivot_row * column_count + col];
+            matrix[pivot_row * column_count + col] = matrix[selected_row * column_count + col];
+            matrix[selected_row * column_count + col] = temp;
+        }
+        double pivot = matrix[pivot_row * column_count + pivot_col];
+        for (size_t col = 0; col < column_count; col++)
+        {
+            matrix[pivot_row * column_count + col] /= pivot;
+        }
+        for (size_t row = 0; row < rule_count; row++)
+        {
+            if (row == pivot_row)
+            {
+                continue;
+            }
+            double factor = matrix[row * column_count + pivot_col];
+            for (size_t col = 0; col < column_count; col++)
+            {
+                matrix[row * column_count + col] -= factor * matrix[pivot_row * column_count + col];
+            }
+            matrix[row * column_count + pivot_col] = 0.0;
+        }
+        pivot_columns[pivot_row] = pivot_col;
+        pivot_row++;
+    }
+    for (size_t row = 0; row < pivot_row; row++)
+    {
+        size_t location = pivot_columns[row];
+        double x = matrix[row * column_count + location_count];
+        double y = matrix[row * column_count + location_count + 1];
+        coordinates[location].x = (int)(x + (x < 0 ? -0.5 : 0.5));
+        coordinates[location].y = (int)(y + (y < 0 ? -0.5 : 0.5));
     }
 }
 
@@ -69,31 +173,38 @@ int main()
     for (int i = 0; i < 100; i++) {
         instructions[i] = malloc(100 * sizeof(char));
     }
-    char* shovel = malloc(100 * sizeof(char));
     size_t instructions_size = 100;
     size_t i = 0;
     char* line = malloc(100 * sizeof(char));
-    while (fgets(line, 100, file) != NULL) {
-        if (strstr(line, "SHOVEL") != NULL)
+    while (fgets(line, 100, file) != NULL)
+    {
+        strcpy(instructions[i], line);
+        i++;
+        if (i >= instructions_size)
         {
-            strcpy(shovel, line);
-        }
-        else
-        {
-            strcpy(instructions[i], line);
-            i++;
-            if (i >= instructions_size) 
+            instructions_size *= 2;
+            instructions = realloc(instructions, instructions_size * sizeof(char *));
+            for (size_t j = i; j < instructions_size; j++)
             {
-                instructions_size *= 2;
-                instructions = realloc(instructions, instructions_size * sizeof(char*));
-                for (size_t j = i; j < instructions_size; j++) 
-                {
-                    instructions[j] = malloc(100 * sizeof(char));
-                }
+                instructions[j] = malloc(100 * sizeof(char));
             }
         }
     }
-    Coordinates shovel_coordinates = find_coordinates(instructions, shovel, i, 1);
-    printf("SHOVEL: %d %d", shovel_coordinates.x, shovel_coordinates.y);
-    printf("\n");
+    size_t location_count = 0;
+    char **location_ids = malloc(i * 3 * sizeof(*location_ids));
+    for (size_t j = 0; j < (i * 3); j++)
+    {
+        location_ids[j] = malloc(100 * sizeof(*location_ids[j]));
+    }
+    LocationInstruction *rules = malloc(i * sizeof(*rules));
+    for (size_t r = 0; r < i; r++)
+    {
+        rules[r] = parse_instruction(location_ids, &location_count, instructions[r]);
+    }
+    Coordinates *coordinates = malloc(location_count * sizeof(*coordinates));
+    solve_locations(rules, i, location_count, coordinates);
+    size_t shovel = find_location_index(location_ids, &location_count, "SHOVEL");
+    size_t X = find_location_index(location_ids, &location_count, "X");
+    printf("Coordinates of shovel: %d %d\n", coordinates[shovel].x, coordinates[shovel].y);
+    printf("Coordinates of X: %d %d\n", coordinates[X].x, coordinates[X].y);
 }
