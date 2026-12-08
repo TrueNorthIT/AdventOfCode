@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdint.h>
+#include <math.h>
 
 int main()
 {
@@ -14,33 +16,35 @@ int main()
     fgets(seed_line, 100, file);
     size_t seed_len = strcspn(seed_line + 6, "\n");
     char *seed = malloc(seed_len + 1);
-    memcpy(seed, seed_line + 6, strcspn(seed_line, "\n"));
+    memcpy(seed, seed_line + 6, seed_len);
     seed[seed_len] = '\0';
-    printf("Initial seed: %s\n", seed);
     char *start_line = malloc(100 * sizeof(char));
     fgets(start_line, 100, file);
-    int start = atoi(start_line + 16);
+    uint64_t start = strtoull(start_line + 16, NULL, 10) + 100000000000000ULL;
     char *length_line = malloc(100 * sizeof(char));
     fgets(length_line, 100, file);
-    int length = atoi(length_line + 17);
-    int index = 1;
-    while (strlen(seed) < start + length)
-    {
-        char* append = malloc(index + 1 * sizeof(char));
-        strncpy(append, seed + index - 1, index);
-        char *reversed = malloc(strlen(append) + 1);
-        for (int i = 0; i < index; i++)
-        {
-            reversed[i] = append[index - 1 - i];
-        }
-        reversed[index] = '\0';
-        seed = realloc(seed, (strlen(seed) + strlen(reversed) + 1) * sizeof(char));
-        strcat(seed, reversed);
-        printf("Seed after iteration %d: %s\n", index, seed);
-        index++;
-    }
+    uint64_t length = strtoull(length_line + 17, NULL, 10);
     char *password = malloc(length + 1);
-    strncpy(password, seed + start - 1, length);
+    for (uint64_t i = 0; i < length; i++)
+    {
+        uint64_t position = start - 1 + i;
+        while (position >= seed_len)
+        {
+            uint64_t q = position - seed_len;
+            uint64_t m = (uint64_t)((sqrtl(8.0L * (long double)q + 1.0L) -1.0L) / 2.0L);
+            while (m > 0 && m * (m + 1) / 2 > q)
+            {
+                m++;
+            }
+            while ((m + 1) * (m + 2) / 2 <= q)
+            {
+                m--;
+            }
+            uint64_t j = q - m * (m + 1) / 2;
+            position = 2 * m - j;
+        }
+        password[i] = seed[position];
+    }
     password[length] = '\0';
-    printf("Password: %s\n", password);
+    printf("%s\n", password);
 }
