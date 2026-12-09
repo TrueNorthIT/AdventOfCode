@@ -74,60 +74,58 @@ int initialEmpty = grid.Sum(arr => arr.Count('.'));
 
 //curr is what we are considering, it can be empty or not
 //direction is the direction we are going in
-Stack<((int r, int c) curr, (int r, int c) last, char lastCh, int emptyCount)> stack = [];
-stack.Push(((1, 1), (2, 1), 'F', initialEmpty));
+Stack<((int r, int c) curr, (int r, int c) last, char[][] grid, int emptyCount)> stack = [];
+stack.Push(((1, 1), (2, 1), grid, initialEmpty));
 
-while (stack.Count > 0)
+solve2();
+void solve2()
 {
-    ((int r, int c) curr, (int r, int c) last, char lastCh, int emptyCount) = stack.Pop();
-    if (emptyCount == 0)
+    while (stack.Count > 0)
     {
-        Console.WriteLine(score(grid));
-        break;
-    }
-
-    bool currIsEmpty = grid[curr.r][curr.c] == '.';
-    if (currIsEmpty)
-    {
-        //try all symbols that are valid
-        var poss = getValid(grid, curr.r, curr.c);
-        foreach (var ch in poss)
+        ((int r, int c) curr, (int r, int c) last, char[][] grid, int emptyCount) = stack.Pop();
+        if (emptyCount == 0)
         {
-            //and keep moving away from where we have just come from
-            foreach (var d in neighbours(ch))
+            Console.WriteLine(score(grid));
+            break;
+        }
+
+        bool currIsEmpty = grid[curr.r][curr.c] == '.';
+        if (currIsEmpty)
+        {
+            //try all symbols that are valid
+            var poss = getValid(grid, curr.r, curr.c);
+            foreach (var ch in poss)
+            {
+                //and keep moving away from where we have just come from
+                foreach (var d in neighbours(ch))
+                {
+                    (int r, int c) next = (curr.r + d.dr, curr.c + d.dc);
+                    if (next == last)
+                        continue;
+
+                    //NEED TO CHECK WE HAVEN'T SEEN THIS
+                    if (grid[next.r][next.c] != '.')
+                        continue;
+
+                    var gridCopy = grid.Select(arr => arr.ToArray()).ToArray();
+                    gridCopy[curr.r][curr.c] = ch;
+                    stack.Push((next, curr, gridCopy, emptyCount - 1));
+                }
+            }
+        }
+        else
+        {
+            //follow the current symbol
+            foreach (var d in neighbours(grid[curr.r][curr.c]))
             {
                 var next = (curr.r + d.dr, curr.c + d.dc);
                 if (next == last)
                     continue;
 
-                grid[curr.r][curr.c] = ch;
-                stack.Push((next, curr, '.', emptyCount - 1));
+                stack.Push((next, curr, grid, emptyCount));
             }
-            grid[curr.r][curr.c] = '.';
         }
     }
-    else
-    {
-        //follow the current symbol
-        foreach (var d in neighbours(grid[curr.r][curr.c]))
-        {
-            var next = (curr.r + d.dr, curr.c + d.dc);
-            if (next == last)
-                continue;
-
-            var res = solve2(grid, next, curr, emptyCount);
-            if (res != -1)
-                return res;
-        }
-    }
-
-    //we didn't find a result, pass control back up
-    return -1;
-
-}
-
-long solve2(char[][] grid, (int r, int c) curr, (int r, int c) last, int emptyCount)
-{
 }
 
 List<(int dr, int dc)> neighbours(char ch) => ch switch {
