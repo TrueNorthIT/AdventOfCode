@@ -1,5 +1,5 @@
-﻿var grid1 = File.ReadAllLines("input.txt");
-char[][] grid = [Enumerable.Repeat('#', grid1.First().Length + 2).ToArray(), .. grid1.Select(str => $"X{str}X".ToArray()), Enumerable.Repeat('#', grid1.First().Length + 2).ToArray()];
+﻿var lines = File.ReadAllLines("example.txt");
+char[][] grid = [Enumerable.Repeat('#', lines.First().Length + 2).ToArray(), .. lines.Select(str => $"X{str}X".ToArray()), Enumerable.Repeat('#', lines.First().Length + 2).ToArray()];
 
 var right = "-LF";
 var right1 = "-LF.";
@@ -19,33 +19,127 @@ Dictionary<char, int> factors = new() {
     { 'J', 13},
 };
 
-bool any;
-do
-{
-    any = false;
-    for (int r = 1; r < grid.Length - 1; r++)
-    {
-        for (int c = 1; c < grid.First().Length - 1; c++)
-        {
-            if (grid[r][c] != '.')
-                continue;
 
-            var valid = getValid(r, c);
-            if (valid != '.')
+long solve(char[][] grid)
+{
+    bool any;
+    do
+    {
+        any = false;
+        for (int r = 1; r < grid.Length - 1; r++)
+        {
+            for (int c = 1; c < grid.First().Length - 1; c++)
             {
-                grid[r][c] = valid;
-                any = true;
+                if (grid[r][c] != '.')
+                    continue;
+
+                var valid = getValid(grid, r, c);
+                if (valid.Count == 1)
+                {
+                    grid[r][c] = valid.First();
+                    any = true;
+                }
             }
         }
     }
-    var str = grid.Select(arr => String.Join("", arr)).ToArray();
+    while (any);
+    return score(grid);
 }
-while (any);
 
-Console.WriteLine(score());
+Console.WriteLine($"P1: {solve(grid)}");
+
+int initialEmpty = grid.Sum(arr => arr.Count('.'));
+//(int r, int c) = (0,0);
+//for (r = 1; r < grid.Length - 1; r++)
+//    for (c = 1; c < grid.First().Length - 1; c++)
+//        if (grid[r][c] != '.' && grid[r][c] != '#')
+//            goto foundFirstEmpty;
+//foundFirstEmpty:;
+
+////find a non empty neighbour to start from so we can follow a particular direction
+//var firstNonEmpty = neighbours(grid[r][c]).First(n => !"#.".Contains(grid[n.r][n.c]));
+//var direction = (r - firstNonEmpty.r, c - firstNonEmpty.c);
 
 
-char getValid(int r, int c)
+
+//F-7#F7
+//L.....
+//F..JF.
+//L..7..
+//F.....
+//L-J#LJ
+
+//var p2 = solve2(grid, (1, 1), (2,1), emptyCount);
+//Console.WriteLine(p2);
+
+//curr is what we are considering, it can be empty or not
+//direction is the direction we are going in
+Stack<((int r, int c) curr, (int r, int c) last, char lastCh, int emptyCount)> stack = [];
+stack.Push(((1, 1), (2, 1), 'F', initialEmpty));
+
+while (stack.Count > 0)
+{
+    ((int r, int c) curr, (int r, int c) last, char lastCh, int emptyCount) = stack.Pop();
+    if (emptyCount == 0)
+    {
+        Console.WriteLine(score(grid));
+        break;
+    }
+
+    bool currIsEmpty = grid[curr.r][curr.c] == '.';
+    if (currIsEmpty)
+    {
+        //try all symbols that are valid
+        var poss = getValid(grid, curr.r, curr.c);
+        foreach (var ch in poss)
+        {
+            //and keep moving away from where we have just come from
+            foreach (var d in neighbours(ch))
+            {
+                var next = (curr.r + d.dr, curr.c + d.dc);
+                if (next == last)
+                    continue;
+
+                grid[curr.r][curr.c] = ch;
+                stack.Push((next, curr, '.', emptyCount - 1));
+            }
+            grid[curr.r][curr.c] = '.';
+        }
+    }
+    else
+    {
+        //follow the current symbol
+        foreach (var d in neighbours(grid[curr.r][curr.c]))
+        {
+            var next = (curr.r + d.dr, curr.c + d.dc);
+            if (next == last)
+                continue;
+
+            var res = solve2(grid, next, curr, emptyCount);
+            if (res != -1)
+                return res;
+        }
+    }
+
+    //we didn't find a result, pass control back up
+    return -1;
+
+}
+
+long solve2(char[][] grid, (int r, int c) curr, (int r, int c) last, int emptyCount)
+{
+}
+
+List<(int dr, int dc)> neighbours(char ch) => ch switch {
+    '|' => [(-1, 0), (1, 0)],
+    '-' => [(0, -1), (0, 1)],
+    '7' => [(0, -1), (1, 0)],
+    'F' => [(0, 1), (1, 0)],
+    'L' => [(0, 1), (-1, 0)],
+    'J' => [(0, -1), (-1, 0)],
+};
+
+HashSet<char> getValid(char[][] grid, int r, int c)
 {
     var poss = new HashSet<char>("-|LJF7");
     
@@ -79,15 +173,11 @@ char getValid(int r, int c)
     if (left.Contains(grid[r][c + 1]) || down.Contains(grid[r - 1][c]))
         poss.Remove('7');
 
-    //now filter any that co
-    if (poss.Count == 1)
-        return poss.First();
-
-    return '.';
+    return poss;
 }
 
 
-long score()
+long score(char[][] grid)
 {
     long res = 0;
     for (int r = 1; r < grid.Length - 1; r++)
