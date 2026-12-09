@@ -1,12 +1,11 @@
 {
+ "owner_id": 353270,
  "num_days": 12,
  "event": "2026",
+ "day1_ts": 1796101200,
  "members": {
   "5833557": {
    "local_score": 22,
-   "last_star_ts": 1796719617,
-   "stars": 4,
-   "name": "ElliotH04",
    "id": 5833557,
    "completion_day_level": {
     "8": {
@@ -17,8 +16,8 @@
     },
     "3": {
      "1": {
-      "get_star_ts": 1796299160,
-      "star_index": 57
+      "star_index": 57,
+      "get_star_ts": 1796299160
      }
     },
     "1": {
@@ -31,219 +30,155 @@
       "star_index": 33
      }
     }
-   }
+   },
+   "last_star_ts": 1796719617,
+   "stars": 4,
+   "name": "ElliotH04"
+  },
+  "353270": {
+   "name": "Joe Pitts",
+   "stars": 18,
+   "completion_day_level": {
+    "3": {
+     "1": {
+      "get_star_ts": 1796285073,
+      "star_index": 46
+     },
+     "2": {
+      "star_index": 51,
+      "get_star_ts": 1796292206
+     }
+    },
+    "2": {
+     "1": {
+      "star_index": 22,
+      "get_star_ts": 1796198122
+     },
+     "2": {
+      "get_star_ts": 1796198507,
+      "star_index": 23
+     }
+    },
+    "4": {
+     "2": {
+      "star_index": 62,
+      "get_star_ts": 1796371429
+     },
+     "1": {
+      "star_index": 61,
+      "get_star_ts": 1796371212
+     }
+    },
+    "1": {
+     "1": {
+      "get_star_ts": 1796107498,
+      "star_index": 0
+     },
+     "2": {
+      "star_index": 1,
+      "get_star_ts": 1796107594
+     }
+    },
+    "7": {
+     "1": {
+      "star_index": 87,
+      "get_star_ts": 1796634736
+     },
+     "2": {
+      "get_star_ts": 1796638239,
+      "star_index": 90
+     }
+    },
+    "8": {
+     "2": {
+      "star_index": 98,
+      "get_star_ts": 1796721025
+     },
+     "1": {
+      "star_index": 95,
+      "get_star_ts": 1796716988
+     }
+    },
+    "6": {
+     "1": {
+      "get_star_ts": 1796556158,
+      "star_index": 80
+     },
+     "2": {
+      "star_index": 81,
+      "get_star_ts": 1796557406
+     }
+    },
+    "9": {
+     "2": {
+      "star_index": 107,
+      "get_star_ts": 1796805879
+     },
+     "1": {
+      "star_index": 106,
+      "get_star_ts": 1796804726
+     }
+    },
+    "5": {
+     "1": {
+      "star_index": 75,
+      "get_star_ts": 1796482806
+     },
+     "2": {
+      "get_star_ts": 1796483294,
+      "star_index": 76
+     }
+    }
+   },
+   "last_star_ts": 1796805879,
+   "id": 353270,
+   "local_score": 228
   },
   "4947218": {
+   "id": 4947218,
    "completion_day_level": {
+    "2": {
+     "2": {
+      "get_star_ts": 1796212812,
+      "star_index": 41
+     },
+     "1": {
+      "star_index": 29,
+      "get_star_ts": 1796206575
+     }
+    },
+    "7": {
+     "1": {
+      "star_index": 89,
+      "get_star_ts": 1796638145
+     }
+    },
     "1": {
      "2": {
       "star_index": 3,
       "get_star_ts": 1796117245
      },
      "1": {
-      "star_index": 2,
-      "get_star_ts": 1796117143
-     }
-    },
-    "7": {
-     "1": {
-      "get_star_ts": 1796638145,
-      "star_index": 89
-     }
-    },
-    "2": {
-     "1": {
-      "get_star_ts": 1796206575,
-      "star_index": 29
-     },
-     "2": {
-      "star_index": 41,
-      "get_star_ts": 1796212812
+      "get_star_ts": 1796117143,
+      "star_index": 2
      }
     }
    },
-   "stars": 5,
-   "id": 4947218,
-   "name": "Alex Radice",
    "last_star_ts": 1796638145,
-   "local_score": 47
-  },
-  "5801545": {
-   "local_score": 12,
-   "last_star_ts": 1796126066,
-   "name": "Abbie Heelas",
-   "stars": 2,
-   "id": 5801545,
-   "completion_day_level": {
-    "1": {
-     "2": {
-      "get_star_ts": 1796126066,
-      "star_index": 15
-     },
-     "1": {
-      "get_star_ts": 1796126027,
-      "star_index": 14
-     }
-    }
-   }
-  },
-  "5785401": {
-   "completion_day_level": {
-    "2": {
-     "1": {
-      "get_star_ts": 1796209673,
-      "star_index": 35
-     },
-     "2": {
-      "star_index": 37,
-      "get_star_ts": 1796211621
-     }
-    },
-    "4": {
-     "1": {
-      "get_star_ts": 1796402485,
-      "star_index": 69
-     }
-    },
-    "1": {
-     "1": {
-      "get_star_ts": 1796120022,
-      "star_index": 4
-     },
-     "2": {
-      "get_star_ts": 1796120106,
-      "star_index": 5
-     }
-    },
-    "3": {
-     "1": {
-      "get_star_ts": 1796297916,
-      "star_index": 56
-     }
-    }
-   },
-   "stars": 6,
-   "id": 5785401,
-   "name": "kadable",
-   "last_star_ts": 1796402485,
-   "local_score": 50
-  },
-  "5156198": {
-   "name": "BPMichon",
-   "stars": 5,
-   "id": 5156198,
-   "completion_day_level": {
-    "2": {
-     "2": {
-      "star_index": 25,
-      "get_star_ts": 1796204249
-     },
-     "1": {
-      "star_index": 21,
-      "get_star_ts": 1796195643
-     }
-    },
-    "3": {
-     "1": {
-      "star_index": 47,
-      "get_star_ts": 1796287839
-     }
-    },
-    "1": {
-     "1": {
-      "get_star_ts": 1796215081,
-      "star_index": 43
-     },
-     "2": {
-      "star_index": 44,
-      "get_star_ts": 1796215409
-     }
-    }
-   },
-   "last_star_ts": 1796287839,
-   "local_score": 41
-  },
-  "5898219": {
-   "local_score": 24,
-   "completion_day_level": {
-    "7": {
-     "1": {
-      "get_star_ts": 1796724240,
-      "star_index": 101
-     }
-    },
-    "3": {
-     "1": {
-      "star_index": 54,
-      "get_star_ts": 1796295695
-     }
-    },
-    "2": {
-     "2": {
-      "star_index": 42,
-      "get_star_ts": 1796213442
-     },
-     "1": {
-      "star_index": 39,
-      "get_star_ts": 1796212143
-     }
-    }
-   },
-   "stars": 4,
-   "name": "Alex Northam",
-   "id": 5898219,
-   "last_star_ts": 1796724240
+   "local_score": 47,
+   "name": "Alex Radice",
+   "stars": 5
   },
   "5175448": {
    "completion_day_level": {
-    "1": {
-     "2": {
-      "star_index": 13,
-      "get_star_ts": 1796123664
-     },
-     "1": {
-      "get_star_ts": 1796121644,
-      "star_index": 9
-     }
-    },
-    "4": {
-     "2": {
-      "get_star_ts": 1796382319,
-      "star_index": 68
-     },
-     "1": {
-      "star_index": 67,
-      "get_star_ts": 1796381992
-     }
-    },
-    "7": {
-     "1": {
-      "get_star_ts": 1796643299,
-      "star_index": 92
-     },
-     "2": {
-      "get_star_ts": 1796662414,
-      "star_index": 93
-     }
-    },
     "2": {
      "2": {
       "get_star_ts": 1796206933,
       "star_index": 31
      },
      "1": {
-      "get_star_ts": 1796205750,
-      "star_index": 27
-     }
-    },
-    "5": {
-     "1": {
-      "star_index": 70,
-      "get_star_ts": 1796471937
-     },
-     "2": {
-      "star_index": 71,
-      "get_star_ts": 1796474733
+      "star_index": 27,
+      "get_star_ts": 1796205750
      }
     },
     "3": {
@@ -256,47 +191,216 @@
       "get_star_ts": 1796294836
      }
     },
+    "5": {
+     "2": {
+      "get_star_ts": 1796474733,
+      "star_index": 71
+     },
+     "1": {
+      "star_index": 70,
+      "get_star_ts": 1796471937
+     }
+    },
     "8": {
      "2": {
       "star_index": 104,
       "get_star_ts": 1796731404
      },
      "1": {
-      "get_star_ts": 1796725376,
-      "star_index": 102
+      "star_index": 102,
+      "get_star_ts": 1796725376
+     }
+    },
+    "7": {
+     "2": {
+      "get_star_ts": 1796662414,
+      "star_index": 93
+     },
+     "1": {
+      "get_star_ts": 1796643299,
+      "star_index": 92
      }
     },
     "6": {
      "1": {
-      "star_index": 84,
-      "get_star_ts": 1796570848
+      "get_star_ts": 1796570848,
+      "star_index": 84
      },
      "2": {
-      "star_index": 85,
-      "get_star_ts": 1796572759
+      "get_star_ts": 1796572759,
+      "star_index": 85
+     }
+    },
+    "1": {
+     "2": {
+      "get_star_ts": 1796123664,
+      "star_index": 13
+     },
+     "1": {
+      "star_index": 9,
+      "get_star_ts": 1796121644
+     }
+    },
+    "4": {
+     "2": {
+      "get_star_ts": 1796382319,
+      "star_index": 68
+     },
+     "1": {
+      "get_star_ts": 1796381992,
+      "star_index": 67
      }
     }
    },
-   "name": "MHRGA",
-   "stars": 16,
-   "id": 5175448,
    "last_star_ts": 1796731404,
-   "local_score": 161
+   "id": 5175448,
+   "local_score": 161,
+   "name": "MHRGA",
+   "stars": 16
+  },
+  "4264967": {
+   "name": "RichKelsey",
+   "stars": 4,
+   "completion_day_level": {
+    "2": {
+     "2": {
+      "get_star_ts": 1796228762,
+      "star_index": 45
+     },
+     "1": {
+      "star_index": 40,
+      "get_star_ts": 1796212632
+     }
+    },
+    "1": {
+     "1": {
+      "star_index": 6,
+      "get_star_ts": 1796120918
+     },
+     "2": {
+      "star_index": 7,
+      "get_star_ts": 1796121003
+     }
+    }
+   },
+   "last_star_ts": 1796228762,
+   "id": 4264967,
+   "local_score": 26
+  },
+  "5105599": {
+   "stars": 6,
+   "name": "samhatts",
+   "local_score": 55,
+   "last_star_ts": 1796482397,
+   "completion_day_level": {
+    "1": {
+     "2": {
+      "get_star_ts": 1796121777,
+      "star_index": 10
+     },
+     "1": {
+      "star_index": 8,
+      "get_star_ts": 1796121600
+     }
+    },
+    "3": {
+     "1": {
+      "star_index": 55,
+      "get_star_ts": 1796297111
+     }
+    },
+    "4": {
+     "1": {
+      "star_index": 74,
+      "get_star_ts": 1796482397
+     }
+    },
+    "2": {
+     "1": {
+      "get_star_ts": 1796202878,
+      "star_index": 24
+     },
+     "2": {
+      "get_star_ts": 1796206700,
+      "star_index": 30
+     }
+    }
+   },
+   "id": 5105599
+  },
+  "5156198": {
+   "stars": 5,
+   "name": "BPMichon",
+   "local_score": 41,
+   "completion_day_level": {
+    "3": {
+     "1": {
+      "get_star_ts": 1796287839,
+      "star_index": 47
+     }
+    },
+    "1": {
+     "2": {
+      "get_star_ts": 1796215409,
+      "star_index": 44
+     },
+     "1": {
+      "star_index": 43,
+      "get_star_ts": 1796215081
+     }
+    },
+    "2": {
+     "2": {
+      "star_index": 25,
+      "get_star_ts": 1796204249
+     },
+     "1": {
+      "star_index": 21,
+      "get_star_ts": 1796195643
+     }
+    }
+   },
+   "id": 5156198,
+   "last_star_ts": 1796287839
+  },
+  "5801545": {
+   "completion_day_level": {
+    "1": {
+     "2": {
+      "get_star_ts": 1796126066,
+      "star_index": 15
+     },
+     "1": {
+      "get_star_ts": 1796126027,
+      "star_index": 14
+     }
+    }
+   },
+   "last_star_ts": 1796126066,
+   "id": 5801545,
+   "local_score": 12,
+   "name": "Abbie Heelas",
+   "stars": 2
   },
   "5833377": {
-   "local_score": 51,
    "name": "Aidan Hadi",
    "stars": 7,
    "id": 5833377,
    "completion_day_level": {
     "2": {
-     "1": {
-      "get_star_ts": 1796210970,
-      "star_index": 36
-     },
      "2": {
-      "get_star_ts": 1796211622,
-      "star_index": 38
+      "star_index": 38,
+      "get_star_ts": 1796211622
+     },
+     "1": {
+      "star_index": 36,
+      "get_star_ts": 1796210970
+     }
+    },
+    "8": {
+     "1": {
+      "star_index": 99,
+      "get_star_ts": 1796721620
      }
     },
     "3": {
@@ -305,14 +409,8 @@
       "get_star_ts": 1796290083
      },
      "2": {
-      "get_star_ts": 1796299575,
-      "star_index": 58
-     }
-    },
-    "8": {
-     "1": {
-      "get_star_ts": 1796721620,
-      "star_index": 99
+      "star_index": 58,
+      "get_star_ts": 1796299575
      }
     },
     "1": {
@@ -321,63 +419,116 @@
       "star_index": 17
      },
      "2": {
-      "get_star_ts": 1796128622,
-      "star_index": 18
+      "star_index": 18,
+      "get_star_ts": 1796128622
      }
     }
    },
-   "last_star_ts": 1796721620
+   "last_star_ts": 1796721620,
+   "local_score": 51
   },
-  "4472230": {
+  "5785401": {
+   "name": "kadable",
+   "stars": 6,
    "completion_day_level": {
-    "6": {
+    "2": {
      "1": {
-      "star_index": 82,
-      "get_star_ts": 1796559166
+      "get_star_ts": 1796209673,
+      "star_index": 35
      },
      "2": {
-      "get_star_ts": 1796563850,
-      "star_index": 83
+      "get_star_ts": 1796211621,
+      "star_index": 37
+     }
+    },
+    "4": {
+     "1": {
+      "get_star_ts": 1796402485,
+      "star_index": 69
      }
     },
     "3": {
+     "1": {
+      "star_index": 56,
+      "get_star_ts": 1796297916
+     }
+    },
+    "1": {
      "2": {
-      "get_star_ts": 1796294356,
-      "star_index": 52
+      "star_index": 5,
+      "get_star_ts": 1796120106
+     },
+     "1": {
+      "star_index": 4,
+      "get_star_ts": 1796120022
+     }
+    }
+   },
+   "last_star_ts": 1796402485,
+   "id": 5785401,
+   "local_score": 50
+  },
+  "5898219": {
+   "stars": 4,
+   "name": "Alex Northam",
+   "local_score": 24,
+   "completion_day_level": {
+    "3": {
+     "1": {
+      "star_index": 54,
+      "get_star_ts": 1796295695
+     }
+    },
+    "2": {
+     "2": {
+      "star_index": 42,
+      "get_star_ts": 1796213442
+     },
+     "1": {
+      "get_star_ts": 1796212143,
+      "star_index": 39
+     }
+    },
+    "7": {
+     "1": {
+      "get_star_ts": 1796724240,
+      "star_index": 101
+     }
+    }
+   },
+   "id": 5898219,
+   "last_star_ts": 1796724240
+  },
+  "4472230": {
+   "completion_day_level": {
+    "3": {
+     "2": {
+      "star_index": 52,
+      "get_star_ts": 1796294356
      },
      "1": {
       "get_star_ts": 1796291233,
       "star_index": 49
      }
     },
-    "8": {
-     "1": {
-      "star_index": 96,
-      "get_star_ts": 1796718947
-     },
-     "2": {
-      "get_star_ts": 1796729382,
-      "star_index": 103
-     }
-    },
-    "5": {
-     "2": {
-      "get_star_ts": 1796492427,
-      "star_index": 78
-     },
-     "1": {
-      "star_index": 77,
-      "get_star_ts": 1796491333
-     }
-    },
     "2": {
      "1": {
-      "get_star_ts": 1796205359,
-      "star_index": 26
+      "star_index": 26,
+      "get_star_ts": 1796205359
      },
      "2": {
-      "star_index": 32,
-      "get_star_ts": 1796207806
+      "get_star_ts": 1796207806,
+      "star_index": 32
+     }
+    },
+    "1": {
+     "1": {
+      "star_index": 16,
+      "get_star_ts": 1796127634
+     },
+     "2": {
+      "star_index": 19,
+      "get_star_ts": 1796139459
      }
     },
     "4": {
@@ -390,14 +541,24 @@
       "get_star_ts": 1796380664
      }
     },
-    "1": {
+    "5": {
+     "1": {
+      "star_index": 77,
+      "get_star_ts": 1796491333
+     },
      "2": {
-      "get_star_ts": 1796139459,
-      "star_index": 19
+      "star_index": 78,
+      "get_star_ts": 1796492427
+     }
+    },
+    "6": {
+     "2": {
+      "get_star_ts": 1796563850,
+      "star_index": 83
      },
      "1": {
-      "get_star_ts": 1796127634,
-      "star_index": 16
+      "star_index": 82,
+      "get_star_ts": 1796559166
      }
     },
     "7": {
@@ -405,146 +566,26 @@
       "get_star_ts": 1796635092,
       "star_index": 88
      }
-    }
-   },
-   "stars": 15,
-   "id": 4472230,
-   "name": "JCottrell-TrueNorthIT",
-   "last_star_ts": 1796729382,
-   "local_score": 151
-  },
-  "353270": {
-   "local_score": 202,
-   "last_star_ts": 1796721025,
-   "completion_day_level": {
-    "6": {
-     "1": {
-      "star_index": 80,
-      "get_star_ts": 1796556158
-     },
-     "2": {
-      "get_star_ts": 1796557406,
-      "star_index": 81
-     }
-    },
-    "5": {
-     "1": {
-      "get_star_ts": 1796482806,
-      "star_index": 75
-     },
-     "2": {
-      "get_star_ts": 1796483294,
-      "star_index": 76
-     }
     },
     "8": {
      "1": {
-      "get_star_ts": 1796716988,
-      "star_index": 95
+      "star_index": 96,
+      "get_star_ts": 1796718947
      },
      "2": {
-      "star_index": 98,
-      "get_star_ts": 1796721025
-     }
-    },
-    "3": {
-     "2": {
-      "get_star_ts": 1796292206,
-      "star_index": 51
-     },
-     "1": {
-      "get_star_ts": 1796285073,
-      "star_index": 46
-     }
-    },
-    "2": {
-     "1": {
-      "star_index": 22,
-      "get_star_ts": 1796198122
-     },
-     "2": {
-      "star_index": 23,
-      "get_star_ts": 1796198507
-     }
-    },
-    "1": {
-     "1": {
-      "star_index": 0,
-      "get_star_ts": 1796107498
-     },
-     "2": {
-      "get_star_ts": 1796107594,
-      "star_index": 1
-     }
-    },
-    "4": {
-     "1": {
-      "star_index": 61,
-      "get_star_ts": 1796371212
-     },
-     "2": {
-      "get_star_ts": 1796371429,
-      "star_index": 62
-     }
-    },
-    "7": {
-     "1": {
-      "get_star_ts": 1796634736,
-      "star_index": 87
-     },
-     "2": {
-      "get_star_ts": 1796638239,
-      "star_index": 90
+      "star_index": 103,
+      "get_star_ts": 1796729382
      }
     }
    },
-   "name": "Joe Pitts",
-   "stars": 16,
-   "id": 353270
-  },
-  "4264967": {
-   "last_star_ts": 1796228762,
-   "stars": 4,
-   "id": 4264967,
-   "name": "RichKelsey",
-   "completion_day_level": {
-    "1": {
-     "1": {
-      "get_star_ts": 1796120918,
-      "star_index": 6
-     },
-     "2": {
-      "get_star_ts": 1796121003,
-      "star_index": 7
-     }
-    },
-    "2": {
-     "2": {
-      "star_index": 45,
-      "get_star_ts": 1796228762
-     },
-     "1": {
-      "get_star_ts": 1796212632,
-      "star_index": 40
-     }
-    }
-   },
-   "local_score": 26
+   "last_star_ts": 1796729382,
+   "id": 4472230,
+   "local_score": 151,
+   "name": "JCottrell-TrueNorthIT",
+   "stars": 15
   },
   "1427047": {
-   "local_score": 155,
-   "last_star_ts": 1796733197,
    "completion_day_level": {
-    "6": {
-     "2": {
-      "get_star_ts": 1796573518,
-      "star_index": 86
-     },
-     "1": {
-      "get_star_ts": 1796549496,
-      "star_index": 79
-     }
-    },
     "5": {
      "1": {
       "star_index": 72,
@@ -555,24 +596,54 @@
       "get_star_ts": 1796480531
      }
     },
-    "3": {
-     "2": {
-      "star_index": 60,
-      "get_star_ts": 1796315415
-     },
-     "1": {
-      "star_index": 59,
-      "get_star_ts": 1796309321
-     }
-    },
     "8": {
      "2": {
-      "star_index": 105,
-      "get_star_ts": 1796733197
+      "get_star_ts": 1796733197,
+      "star_index": 105
      },
      "1": {
-      "get_star_ts": 1796722032,
-      "star_index": 100
+      "star_index": 100,
+      "get_star_ts": 1796722032
+     }
+    },
+    "7": {
+     "2": {
+      "star_index": 94,
+      "get_star_ts": 1796683534
+     },
+     "1": {
+      "get_star_ts": 1796640608,
+      "star_index": 91
+     }
+    },
+    "6": {
+     "2": {
+      "get_star_ts": 1796573518,
+      "star_index": 86
+     },
+     "1": {
+      "get_star_ts": 1796549496,
+      "star_index": 79
+     }
+    },
+    "1": {
+     "2": {
+      "get_star_ts": 1796122951,
+      "star_index": 12
+     },
+     "1": {
+      "get_star_ts": 1796122905,
+      "star_index": 11
+     }
+    },
+    "4": {
+     "1": {
+      "star_index": 63,
+      "get_star_ts": 1796376688
+     },
+     "2": {
+      "star_index": 64,
+      "get_star_ts": 1796376777
      }
     },
     "2": {
@@ -581,89 +652,28 @@
       "get_star_ts": 1796206284
      },
      "2": {
-      "star_index": 34,
-      "get_star_ts": 1796209184
-     }
-    },
-    "1": {
-     "1": {
-      "get_star_ts": 1796122905,
-      "star_index": 11
-     },
-     "2": {
-      "star_index": 12,
-      "get_star_ts": 1796122951
-     }
-    },
-    "4": {
-     "2": {
-      "star_index": 64,
-      "get_star_ts": 1796376777
-     },
-     "1": {
-      "star_index": 63,
-      "get_star_ts": 1796376688
-     }
-    },
-    "7": {
-     "1": {
-      "get_star_ts": 1796640608,
-      "star_index": 91
-     },
-     "2": {
-      "get_star_ts": 1796683534,
-      "star_index": 94
-     }
-    }
-   },
-   "stars": 16,
-   "id": 1427047,
-   "name": "chriswaters78"
-  },
-  "5105599": {
-   "local_score": 55,
-   "last_star_ts": 1796482397,
-   "stars": 6,
-   "name": "samhatts",
-   "id": 5105599,
-   "completion_day_level": {
-    "2": {
-     "1": {
-      "get_star_ts": 1796202878,
-      "star_index": 24
-     },
-     "2": {
-      "star_index": 30,
-      "get_star_ts": 1796206700
-     }
-    },
-    "1": {
-     "2": {
-      "get_star_ts": 1796121777,
-      "star_index": 10
-     },
-     "1": {
-      "get_star_ts": 1796121600,
-      "star_index": 8
-     }
-    },
-    "4": {
-     "1": {
-      "get_star_ts": 1796482397,
-      "star_index": 74
+      "get_star_ts": 1796209184,
+      "star_index": 34
      }
     },
     "3": {
      "1": {
-      "get_star_ts": 1796297111,
-      "star_index": 55
+      "get_star_ts": 1796309321,
+      "star_index": 59
+     },
+     "2": {
+      "get_star_ts": 1796315415,
+      "star_index": 60
      }
     }
-   }
+   },
+   "id": 1427047,
+   "last_star_ts": 1796733197,
+   "local_score": 155,
+   "name": "chriswaters78",
+   "stars": 16
   }
  },
- "owner_id": 353270,
- "day1_ts": 1796101200,
  "tn": {
   "branches": {
    "1427047": "christian-waters",
@@ -723,6 +733,14 @@
       ]
      },
      {
+      "name": "samhatts",
+      "value": "2",
+      "langs": [
+       "Python",
+       "Scratch"
+      ]
+     },
+     {
       "name": "BPMichon",
       "value": "2",
       "langs": [
@@ -747,18 +765,31 @@
       ]
      },
      {
-      "name": "samhatts",
-      "value": "2",
-      "langs": [
-       "Python",
-       "Scratch"
-      ]
-     },
-     {
       "name": "ElliotH04",
       "value": "1",
       "langs": [
        "Lua"
+      ]
+     },
+     {
+      "name": "Joe Pitts",
+      "value": "1",
+      "langs": [
+       "Python"
+      ]
+     },
+     {
+      "name": "MHRGA",
+      "value": "1",
+      "langs": [
+       "C"
+      ]
+     },
+     {
+      "name": "RichKelsey",
+      "value": "1",
+      "langs": [
+       "C#"
       ]
      },
      {
@@ -776,31 +807,10 @@
       ]
      },
      {
-      "name": "MHRGA",
-      "value": "1",
-      "langs": [
-       "C"
-      ]
-     },
-     {
       "name": "JCottrell-TrueNorthIT",
       "value": "1",
       "langs": [
        "Python"
-      ]
-     },
-     {
-      "name": "Joe Pitts",
-      "value": "1",
-      "langs": [
-       "Python"
-      ]
-     },
-     {
-      "name": "RichKelsey",
-      "value": "1",
-      "langs": [
-       "C#"
       ]
      }
     ]
@@ -927,7 +937,7 @@
     "entries": [
      {
       "name": "Joe Pitts",
-      "value": "202"
+      "value": "228"
      },
      {
       "name": "MHRGA",
@@ -993,6 +1003,10 @@
     "Python",
     "XSLT"
    ],
+   "samhatts": [
+    "Python",
+    "Scratch"
+   ],
    "BPMichon": [
     "F#",
     "Python"
@@ -1005,12 +1019,17 @@
     "C#",
     "Excel"
    ],
-   "samhatts": [
-    "Python",
-    "Scratch"
-   ],
    "ElliotH04": [
     "Lua"
+   ],
+   "Joe Pitts": [
+    "Python"
+   ],
+   "MHRGA": [
+    "C"
+   ],
+   "RichKelsey": [
+    "C#"
    ],
    "Abbie Heelas": [
     "Python"
@@ -1018,17 +1037,8 @@
    "Alex Northam": [
     "Java"
    ],
-   "MHRGA": [
-    "C"
-   ],
    "JCottrell-TrueNorthIT": [
     "Python"
-   ],
-   "Joe Pitts": [
-    "Python"
-   ],
-   "RichKelsey": [
-    "C#"
    ]
   },
   "series": {
@@ -1052,6 +1062,84 @@
     [
      1796719617,
      22
+    ]
+   ],
+   "353270": [
+    [
+     1796101200,
+     0
+    ],
+    [
+     1796107498,
+     13
+    ],
+    [
+     1796107594,
+     26
+    ],
+    [
+     1796198122,
+     38
+    ],
+    [
+     1796198507,
+     51
+    ],
+    [
+     1796285073,
+     64
+    ],
+    [
+     1796292206,
+     77
+    ],
+    [
+     1796371212,
+     90
+    ],
+    [
+     1796371429,
+     103
+    ],
+    [
+     1796482806,
+     114
+    ],
+    [
+     1796483294,
+     125
+    ],
+    [
+     1796556158,
+     137
+    ],
+    [
+     1796557406,
+     150
+    ],
+    [
+     1796634736,
+     163
+    ],
+    [
+     1796638239,
+     176
+    ],
+    [
+     1796716988,
+     189
+    ],
+    [
+     1796721025,
+     202
+    ],
+    [
+     1796804726,
+     215
+    ],
+    [
+     1796805879,
+     228
     ]
    ],
    "4947218": [
@@ -1078,98 +1166,6 @@
     [
      1796638145,
      47
-    ]
-   ],
-   "5801545": [
-    [
-     1796101200,
-     0
-    ],
-    [
-     1796126027,
-     6
-    ],
-    [
-     1796126066,
-     12
-    ]
-   ],
-   "5785401": [
-    [
-     1796101200,
-     0
-    ],
-    [
-     1796120022,
-     11
-    ],
-    [
-     1796120106,
-     22
-    ],
-    [
-     1796209673,
-     28
-    ],
-    [
-     1796211621,
-     35
-    ],
-    [
-     1796297916,
-     41
-    ],
-    [
-     1796402485,
-     50
-    ]
-   ],
-   "5156198": [
-    [
-     1796101200,
-     0
-    ],
-    [
-     1796195643,
-     13
-    ],
-    [
-     1796204249,
-     25
-    ],
-    [
-     1796215081,
-     27
-    ],
-    [
-     1796215409,
-     29
-    ],
-    [
-     1796287839,
-     41
-    ]
-   ],
-   "5898219": [
-    [
-     1796101200,
-     0
-    ],
-    [
-     1796212143,
-     4
-    ],
-    [
-     1796213442,
-     8
-    ],
-    [
-     1796295695,
-     16
-    ],
-    [
-     1796724240,
-     24
     ]
    ],
    "5175448": [
@@ -1242,6 +1238,98 @@
      161
     ]
    ],
+   "4264967": [
+    [
+     1796101200,
+     0
+    ],
+    [
+     1796120918,
+     10
+    ],
+    [
+     1796121003,
+     20
+    ],
+    [
+     1796212632,
+     23
+    ],
+    [
+     1796228762,
+     26
+    ]
+   ],
+   "5105599": [
+    [
+     1796101200,
+     0
+    ],
+    [
+     1796121600,
+     9
+    ],
+    [
+     1796121777,
+     18
+    ],
+    [
+     1796202878,
+     29
+    ],
+    [
+     1796206700,
+     40
+    ],
+    [
+     1796297111,
+     47
+    ],
+    [
+     1796482397,
+     55
+    ]
+   ],
+   "5156198": [
+    [
+     1796101200,
+     0
+    ],
+    [
+     1796195643,
+     13
+    ],
+    [
+     1796204249,
+     25
+    ],
+    [
+     1796215081,
+     27
+    ],
+    [
+     1796215409,
+     29
+    ],
+    [
+     1796287839,
+     41
+    ]
+   ],
+   "5801545": [
+    [
+     1796101200,
+     0
+    ],
+    [
+     1796126027,
+     6
+    ],
+    [
+     1796126066,
+     12
+    ]
+   ],
    "5833377": [
     [
      1796101200,
@@ -1274,6 +1362,58 @@
     [
      1796721620,
      51
+    ]
+   ],
+   "5785401": [
+    [
+     1796101200,
+     0
+    ],
+    [
+     1796120022,
+     11
+    ],
+    [
+     1796120106,
+     22
+    ],
+    [
+     1796209673,
+     28
+    ],
+    [
+     1796211621,
+     35
+    ],
+    [
+     1796297916,
+     41
+    ],
+    [
+     1796402485,
+     50
+    ]
+   ],
+   "5898219": [
+    [
+     1796101200,
+     0
+    ],
+    [
+     1796212143,
+     4
+    ],
+    [
+     1796213442,
+     8
+    ],
+    [
+     1796295695,
+     16
+    ],
+    [
+     1796724240,
+     24
     ]
    ],
    "4472230": [
@@ -1340,98 +1480,6 @@
     [
      1796729382,
      151
-    ]
-   ],
-   "353270": [
-    [
-     1796101200,
-     0
-    ],
-    [
-     1796107498,
-     13
-    ],
-    [
-     1796107594,
-     26
-    ],
-    [
-     1796198122,
-     38
-    ],
-    [
-     1796198507,
-     51
-    ],
-    [
-     1796285073,
-     64
-    ],
-    [
-     1796292206,
-     77
-    ],
-    [
-     1796371212,
-     90
-    ],
-    [
-     1796371429,
-     103
-    ],
-    [
-     1796482806,
-     114
-    ],
-    [
-     1796483294,
-     125
-    ],
-    [
-     1796556158,
-     137
-    ],
-    [
-     1796557406,
-     150
-    ],
-    [
-     1796634736,
-     163
-    ],
-    [
-     1796638239,
-     176
-    ],
-    [
-     1796716988,
-     189
-    ],
-    [
-     1796721025,
-     202
-    ]
-   ],
-   "4264967": [
-    [
-     1796101200,
-     0
-    ],
-    [
-     1796120918,
-     10
-    ],
-    [
-     1796121003,
-     20
-    ],
-    [
-     1796212632,
-     23
-    ],
-    [
-     1796228762,
-     26
     ]
    ],
    "1427047": [
@@ -1502,36 +1550,6 @@
     [
      1796733197,
      155
-    ]
-   ],
-   "5105599": [
-    [
-     1796101200,
-     0
-    ],
-    [
-     1796121600,
-     9
-    ],
-    [
-     1796121777,
-     18
-    ],
-    [
-     1796202878,
-     29
-    ],
-    [
-     1796206700,
-     40
-    ],
-    [
-     1796297111,
-     47
-    ],
-    [
-     1796482397,
-     55
     ]
    ]
   }
