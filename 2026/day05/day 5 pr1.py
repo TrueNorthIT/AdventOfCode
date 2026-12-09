@@ -6,7 +6,26 @@ def part1():
     numbers=newsetget(0,start)
     print(sorted(numbers))
     return sum(numbers)
-    
+def part2():
+    start=0
+    inputarray=["div3","*9","9","*7","bskp","oct","0->3","1->9","7"]
+    overallset=set([])
+    numbers=newsetgetpart2(start,inputarray)
+    while True:
+        newernumbers=set([])
+        if len(numbers.difference(overallset))==0:
+            break
+        diffnumbers=numbers.difference(overallset)
+        overallset=overallset.union(numbers)
+        numbers=diffnumbers
+        for number in numbers:
+            getnumbers=newsetgetpart2(number,inputarray)
+            newernumbers=newernumbers.union(getnumbers)
+        numbers=newernumbers
+        print(len(overallset))
+    return sum(overallset)
+        
+
 
 def newsetget(depth,number):
     inputarray=["div3","*9","9","*7","bskp","oct","0->3","1->9","7"]
@@ -35,6 +54,24 @@ def newsetget(depth,number):
         newerset = newerset.union(furtherset)
         
     return newerset
+def newsetgetpart2(number,inputarray):
+    newset=set([])
+    for i in inputarray:
+        if "div" in i:
+            newnum=divides(int(i[3]),number)
+        elif "*" in i:
+            newnum=multiply(int(i[1]),number)
+        elif "bskp" in i:
+            newnum=bskp(number)
+        elif "oct" in i:
+            newnum =octal(number)
+        elif "->" in i:
+            newnum = replace(int(i[0]),int(i[3]),number)
+        else:
+            newnum = appending(int(i),number)
+        if newnum<=9999:
+            newset.add(newnum)
+    return newset
     
 
 
@@ -81,4 +118,4 @@ def bskp(startingval):
     else:
         return int(stringstartval[0:length-1])
 
-print(part1())
+print(part2())
