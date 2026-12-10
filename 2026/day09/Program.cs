@@ -1,5 +1,8 @@
-﻿var lines = File.ReadAllLines("example.txt");
-char[][] grid = [Enumerable.Repeat('#', lines.First().Length + 2).ToArray(), .. lines.Select(str => $"X{str}X".ToArray()), Enumerable.Repeat('#', lines.First().Length + 2).ToArray()];
+﻿var lines = File.ReadAllLines("input.txt");
+char[][] grid = 
+    [[  .. Enumerable.Repeat('#', lines.First().Length + 2)], 
+        .. lines.Select(str => $"#{str}#".ToArray()),
+    [   .. Enumerable.Repeat('#', lines.First().Length + 2)]];
 
 var right = "-LF";
 var right1 = "-LF.";
@@ -48,67 +51,67 @@ long solve(char[][] grid)
 
 Console.WriteLine($"P1: {solve(grid)}");
 
-using (StreamWriter writer = new StreamWriter("grid.txt"))
-{
-    foreach (var arr in grid)
-    {
-        writer.WriteLine(String.Join("", arr));
-    }
-}
-
-Dictionary<char, List<(int dr, int dc)>> neighbours = new() {
+Dictionary<char, List<(int dr, int dc)>> offsets = new() {
     { '|' , [(-1, 0), (1, 0)] },
     { '-' , [(0, -1), (0, 1)] },
     { '7' , [(0, -1), (1, 0)] },
     { 'F' , [(0, 1), (1, 0)] },
     { 'L' , [(0, 1), (-1, 0)] },
     { 'J' , [(0, -1), (-1, 0)] },
+    { '.' , [(0, -1), (0, 1), (-1, 0), (1, 0)] },
 };
 
-//F-7#F7
-//L.....
-//F..JF.
-//L..7..
-//F.....
-//L-J#LJ
+void print(char[][] grid, char[][] initial, int empty)
+{
+    using (StreamWriter writer = new StreamWriter($"grid{empty}.txt"))
+    {
+        for (int r = 1; r < grid.Length; r++)
+        {
+            for (int c = 1; c < grid[0].Length; c++)
+            {
+                if (initial[r][c] == '.' && grid[r][c] != '.')
+                {
+                    writer.Write('O');
+                }
+                else
+                {
+                    writer.Write(grid[r][c]);
+                }
+            }
+            writer.WriteLine();
+        }
+    }
+}
 
-//(4,6), (4,7)
-//..........
-//.|.F..|...
-//..|....-..
-//...L.F-..J
-//L...#...-.
-//.....-...|
-//..7#L..|..
-//|.........
-//..||..-.-.
-//..........
-
-//real
-//(2,1) (2,2)
-
-
+var initialGrid = grid.Select(arr => arr.ToArray()).ToArray();
 int initialEmpty = grid.Sum(arr => arr.Count('.'));
+print(grid, initialGrid, initialEmpty);
+
+int count = 0;
 HashSet<(int r, int c)> visited = [];
 int best = int.MaxValue;
-Thread t = new Thread(() => {
-
-    var p2 = solve2((1, 2), (1, 1), initialEmpty);
-    //var p2 = solve2((2, 1), (2, 2), initialEmpty);
+Thread t = new (() => {
+    //var start = (1, 1);
+    var start = (3, 11);
+    visited.Add(start);
+    var p2 = solve2(start, initialEmpty);
+    //var p2 = solve2(start, initialEmpty);
     Console.WriteLine($"P2: {p2}");
 }, 8 * 1024 * 1024);
 
 t.Start();
 
-long solve2((int r, int c) curr, (int r, int c) last, int emptyCount)
+long solve2((int r, int c) curr, int emptyCount)
 {
+    count++;
     if (emptyCount < best)
     {
+        print(grid, initialGrid, emptyCount);
         best = emptyCount;
         Console.WriteLine(best);
     }
+    print(grid, initialGrid, 9999999);
     visited.Add(curr);
-    var was = grid[curr.r][curr.c];
     if (emptyCount == 0)
     {
         return score(grid);
@@ -121,57 +124,36 @@ long solve2((int r, int c) curr, (int r, int c) last, int emptyCount)
         var poss = getValid(grid, curr.r, curr.c);
         foreach (var ch in poss)
         {
-            //and keep moving away from where we have just come from
-            //List<((int r, int c), char ch)> nexts = [];
-            foreach (var d in neighbours[ch])
+            grid[curr.r][curr.c] = ch;
+            foreach (var d in offsets[ch])
             {
                 (int r, int c) next = (curr.r + d.dr, curr.c + d.dc);
-                if (next == last)
-                    continue;
                 if (visited.Contains(next))
                     continue;
 
-                //nexts.Add((next, ch));
-                grid[curr.r][curr.c] = ch;
-
-                //check if placing this has made any adjacent .'s impossible to fill
-                //if (grid[next.r - 1][next.c] == '.' && getValid(grid, next.r - 1, next.c).Count == 0)
-                //    continue;
-                //if (grid[next.r + 1][next.c] == '.' && getValid(grid, next.r + 1, next.c).Count == 0)
-                //    continue;
-                //if (grid[next.r][next.c - 1] == '.' && getValid(grid, next.r, next.c - 1).Count == 0)
-                //    continue;
-                //if (grid[next.r][next.c + 1] == '.' && getValid(grid, next.r, next.c + 1).Count == 0)
-                //    continue;
-
-                var res = solve2(next, curr, emptyCount - 1);
-                if (res != -1)
+                  var res = solve2(next, emptyCount - 1);
+                if (res >= 0)
                     return res;
             }
+            grid[curr.r][curr.c] = '.';
         }
     }
     else
     {
         //follow the current symbol
-        foreach (var d in neighbours[grid[curr.r][curr.c]])
+        foreach (var d in offsets[grid[curr.r][curr.c]])
         {
             var next = (curr.r + d.dr, curr.c + d.dc);
-            if (next == last)
-                continue;
-
             if (visited.Contains(next))
                 continue;
 
-            var res = solve2(next, curr, emptyCount);
-            if (res != -1)
+            var res = solve2(next, emptyCount);
+            if (res >= 0)
                 return res;
         }
     }
-    //this path is invalid
-    //reset our grid
-    //mark this node as not visited
-    //and bubble back up
-    grid[curr.r][curr.c] = was;
+
+    //we've exhausted this path completely we have tried every valid symbol while we were here
     visited.Remove(curr);
     return -1;
 }
