@@ -4,23 +4,13 @@ char[][] grid =
         .. lines.Select(str => $"#{str}#".ToArray()),
     [   .. Enumerable.Repeat('#', lines.First().Length + 2)]];
 
-var right = "-LF";
-var right1 = "-LF.";
-var left = "-7J";
-var left1 = "-7J.";
-var up = "|JL";
-var up1 = "|JL.";
-var down = "|7F";
-var down1 = "|7F.";
+var right = "-LF"; var right1 = $"{right}.";
+var left = "-7J"; var left1 = $"{left}.";
+var up = "|JL"; var up1 = $"{up}.";
+var down = "|7F"; var down1 = $"{down}.";
 
 Dictionary<char, int> factors = new() {
-    { '|', 2},
-    { '-', 3},
-    { 'F', 5},
-    { '7', 7},
-    { 'L', 11},
-    { 'J', 13},
-};
+    { '|', 2}, { '-', 3}, { 'F', 5}, { '7', 7}, { 'L', 11}, { 'J', 13} };
 
 Dictionary<char, List<(int dr, int dc)>> offsets = new() {
     { '|' , [(-1, 0), (1, 0)] },
@@ -97,22 +87,27 @@ t.Start();
 long solveCluster(char[][] grid, HashSet<(int r, int c)>[] clusters, int depth, int target)
 {
     if (clusters.Length == 0)
-    {
         return score(grid);
-    }
 
-    var cluster = clusters.First();
-    var results = new List<List<(int r, int c, char ch)>>();
-    fillCluster(grid, cluster, [], results);
+    var results = new List<Dictionary<(int r, int c), char>>();
+    fillCluster(grid, clusters[0], [], results);
 
     foreach (var result in results)
     {
         foreach (var piece in result)
-            if (isConnected([], (piece.r, piece.c), result.ToDictionary(tp => (tp.r, tp.c), tp => tp.ch), target))
+            grid[piece.Key.r][piece.Key.c] = piece.Value;
+
+        var toCheck = result.Keys.ToHashSet();
+        foreach (var piece in result.Keys.Where(toCheck.Contains))
+        {
+            (var connected, var visited) = isConnected([], (piece.r, piece.c),target);
+            if (connected)
                 goto skip;
 
-        foreach (var piece in result)
-            grid[piece.r][piece.c] = piece.ch;
+            foreach (var v in visited)
+                toCheck.Remove(v);
+        }
+
 
         var res = solveCluster(grid, clusters[1..], depth + 1, target);
         if (res >= 0)
@@ -123,12 +118,12 @@ long solveCluster(char[][] grid, HashSet<(int r, int c)>[] clusters, int depth, 
 }
 
 void fillCluster(char[][] grid, HashSet<(int r, int c)> cluster,
-    List<(int r, int c, char ch)> filled,
-    List<List<(int r, int c, char ch)>> results)
+    Dictionary<(int r, int c), char> filled,
+    List<Dictionary<(int r, int c), char>> results)
 {
     if (cluster.Count == 0)
     {
-        results.Add(filled);
+        results.Add(filled.ToDictionary(kvp => kvp.Key, kvp => kvp.Value));
         return;
     }
 
@@ -137,7 +132,9 @@ void fillCluster(char[][] grid, HashSet<(int r, int c)> cluster,
     foreach (var ch in getValid(grid, curr.r, curr.c))
     {
         grid[curr.r][curr.c] = ch;
-        fillCluster(grid, cluster, [..filled, (curr.r, curr.c, ch)], results);
+        filled.Add(curr, ch);
+        fillCluster(grid, cluster, filled, results);
+        filled.Remove(curr);
     }
     grid[curr.r][curr.c] = '.';
     cluster.Add(curr);
@@ -159,18 +156,17 @@ HashSet<(int r, int c)> findCluster(char[][] grid, int r, int c)
     return visited;
 }
 
-bool isConnected(HashSet<(int r, int c)> visited, (int r, int c) curr, Dictionary<(int r, int c), char> placed, int target)
+(bool connected, HashSet<(int r, int c)> visited) isConnected(HashSet<(int r, int c)> visited, (int r, int c) curr, int target)
 {
-    var symbol = placed.ContainsKey(curr) ? placed[curr] : grid[curr.r][curr.c];
-    if (symbol == '.')
-        return false;
+    if (grid[curr.r][curr.c] == '.')
+        return (false, visited);
 
     visited.Add(curr);
-    foreach (var n in offsets[symbol].Select(o => (curr.r + o.dr, curr.c + o.dc)))
+    foreach (var n in offsets[grid[curr.r][curr.c]].Select(o => (curr.r + o.dr, curr.c + o.dc)))
         if (visited.Add(n))
-            return isConnected(visited, n, placed, target);
+            return isConnected(visited, n, target);
 
-    return visited.Count != target;
+    return (visited.Count != target, visited);
 }
 
 void print(char[][] grid, int empty)
