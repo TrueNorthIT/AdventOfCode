@@ -39,6 +39,170 @@ long long print_board_time(char** board, int rows, int cols)
     return total_time;
 }
 
+typedef struct
+{
+    char **board;
+    int rows;
+    int cols;
+    int *other;
+    int last;
+} Solver;
+
+enum Direction
+{
+    UP = 1,
+    RIGHT = 2,
+    DOWN = 4,
+    LEFT = 8
+};
+
+int shape_mask(char c)
+{
+    switch (c)
+    {
+        case '|': 
+            return UP | DOWN;
+        case '-': 
+            return RIGHT | LEFT;
+        case 'F': 
+            return RIGHT | DOWN;
+        case 'L': 
+            return UP | RIGHT;
+        case 'J': 
+            return UP | LEFT;
+        case '7': 
+            return DOWN | LEFT;
+        default: 
+            return 0;
+    }
+}
+
+int solve(Solver *solver, int pos)
+{
+    int rows = solver->rows;
+    int cols = solver->cols;
+    char **board = solver->board;
+    int *other = solver->other;
+    while (pos < rows * cols && board[pos / cols][pos % cols] == '#')
+    {
+        pos++;
+    }
+    if (pos == rows * cols)
+    {
+        return 1;
+    }
+    int row = pos / cols;
+    int col = pos % cols;
+    char orig = board[row][col];
+    int need_up   = row > 0 && (shape_mask(board[row - 1][col]) & DOWN);
+    int need_left = col > 0 && (shape_mask(board[row][col - 1]) & RIGHT);
+    char one[2] = {orig, 0};
+    const char *cands = (orig == '.') ? "|-FL7J" : one;
+    for (const char *p = cands; *p; p++)
+    {
+        char ch = *p;
+        int mask = shape_mask(ch);
+        if (!!(mask & UP) != need_up || !!(mask & LEFT) != need_left)
+        {
+            continue;
+        }
+        if (mask & RIGHT)
+        {
+            if (col + 1 >= cols || board[row][col + 1] == '#')
+            {
+                continue;
+            }
+            if (board[row][col + 1] != '.' && !(shape_mask(board[row][col + 1]) & LEFT))
+            {
+                continue;
+            }
+        }
+        else if (col + 1 < cols && board[row][col + 1] != '.' && (shape_mask(board[row][col + 1]) & LEFT))
+        {
+            continue;
+        }
+        if (mask & DOWN)
+        {
+            if (row + 1 >= rows || board[row + 1][col] == '#') {
+                continue;
+            }
+            if (board[row + 1][col] != '.' && !(shape_mask(board[row + 1][col]) & UP)) {
+                continue;
+            }
+        }
+        else if (row + 1 < rows && board[row + 1][col] != '.' && (shape_mask(board[row + 1][col]) & UP))
+        {
+            continue;
+        }
+        int index[3];
+        int old[3];
+        int n = 0;
+        #define SET(i, val) do { index[n] = (i); old[n] = other[i]; n++; other[i] = (val); } while (0)
+        int above  = need_up   ? pos - cols : -1;
+        int left = need_left ? pos - 1    : -1;
+        if (above >= 0 && left >= 0)
+        {
+            int wa = other[above];
+            int wl = other[left];
+            if (wa == left)
+            {
+                if (pos != solver->last) 
+                {
+                    continue;
+                }
+            }
+            else
+            {
+                SET(wa, wl);
+                SET(wl, wa);
+            }
+        }
+        else if (above >= 0 || left >= 0)
+        {
+            int u = (above >= 0) ? above : left;
+            int w = other[u];
+            SET(pos, w);
+            SET(w, pos);
+        }
+        else
+        {
+            SET(pos, pos);
+        }
+        board[row][col] = ch;
+        if (solve(solver, pos + 1))
+        {
+            return 1;
+        }
+        board[row][col] = orig;
+        while (n--) 
+        {
+            other[index[n]] = old[n];
+        }
+        #undef SET
+    }
+    return 0;
+}
+
+char** make_full_board(char** board, int rows, int cols)
+{
+    Solver solver = {board, rows, cols, calloc(rows * cols, sizeof(int)), -1};
+    for (int i = 0; i < rows; i++)
+    {
+        for (int j = 0; j < cols; j++)
+        {
+            if (board[i][j] != '#')
+            {
+                solver.last = i * cols + j;
+            }
+        }
+    }
+    if (solve(&solver, 0))
+    {
+        return solver.board;
+    }
+    return NULL;
+}
+
 int is_valid_trace(char** board, int rows, int cols,int row_number, int col_number, char proposed_trace)
 {
     switch (proposed_trace)
@@ -278,14 +442,6 @@ int main()
         }
     }
     fix_damaged_traces(board, rows, cols);
-    printf("Fixed board:\n");
-    for (int i = 0; i < rows; i++)
-    {
-        for (int j = 0; j < cols; j++)
-        {
-            printf("%c", board[i][j]);
-        }
-        printf("\n");
-    }
-    printf("Total time: %lld\n", print_board_time(board, rows, cols));
+    char** full_board = make_full_board(board, rows, cols);
+    printf("Total time: %lld\n", print_board_time(full_board, rows, cols));
 }
