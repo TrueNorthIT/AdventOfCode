@@ -22,8 +22,18 @@ Dictionary<char, int> factors = new() {
     { 'J', 13},
 };
 
+Dictionary<char, List<(int dr, int dc)>> offsets = new() {
+    { '|' , [(-1, 0), (1, 0)] },
+    { '-' , [(0, -1), (0, 1)] },
+    { '7' , [(0, -1), (1, 0)] },
+    { 'F' , [(0, 1), (1, 0)] },
+    { 'L' , [(0, 1), (-1, 0)] },
+    { 'J' , [(0, -1), (-1, 0)] },
+    { '.' , [(0, -1), (0, 1), (-1, 0), (1, 0)] },
+};
 
-long solve(char[][] grid)
+
+long solveP1(char[][] grid)
 {
     bool any;
     do
@@ -49,115 +59,126 @@ long solve(char[][] grid)
     return score(grid);
 }
 
-Console.WriteLine($"P1: {solve(grid)}");
-
-Dictionary<char, List<(int dr, int dc)>> offsets = new() {
-    { '|' , [(-1, 0), (1, 0)] },
-    { '-' , [(0, -1), (0, 1)] },
-    { '7' , [(0, -1), (1, 0)] },
-    { 'F' , [(0, 1), (1, 0)] },
-    { 'L' , [(0, 1), (-1, 0)] },
-    { 'J' , [(0, -1), (-1, 0)] },
-    { '.' , [(0, -1), (0, 1), (-1, 0), (1, 0)] },
-};
-
-void print(char[][] grid, char[][] initial, int empty)
-{
-    using (StreamWriter writer = new StreamWriter($"grid{empty}.txt"))
-    {
-        for (int r = 1; r < grid.Length; r++)
-        {
-            for (int c = 1; c < grid[0].Length; c++)
-            {
-                if (initial[r][c] == '.' && grid[r][c] != '.')
-                {
-                    writer.Write('O');
-                }
-                else
-                {
-                    writer.Write(grid[r][c]);
-                }
-            }
-            writer.WriteLine();
-        }
-    }
-}
+Console.WriteLine($"P1: {solveP1(grid)}");
 
 var initialGrid = grid.Select(arr => arr.ToArray()).ToArray();
 int initialEmpty = grid.Sum(arr => arr.Count('.'));
-print(grid, initialGrid, initialEmpty);
+print(grid, initialEmpty);
 
-int count = 0;
-HashSet<(int r, int c)> visited = [];
-int best = int.MaxValue;
-Thread t = new (() => {
-    //var start = (1, 1);
-    var start = (3, 11);
-    visited.Add(start);
-    var p2 = solve2(start, initialEmpty);
-    //var p2 = solve2(start, initialEmpty);
+List<HashSet<(int r, int c)>> clusters = [];
+var allEmpty = grid.SelectMany((arr, r) => arr.Select((ch, c) => (ch, r, c)))
+    .Where(tp => tp.ch == '.')
+    .Select(tp => (tp.r, tp.c))
+    .ToHashSet();
+
+while (allEmpty.Count > 0)
+{
+    var first = allEmpty.First();
+    allEmpty.Remove(first);
+    var cluster = findCluster(grid, first.r, first.c);
+    clusters.Add(cluster);
+}
+
+Thread t = new(() =>
+{
+    int target = 0;
+    for (int r = 0; r < grid.Length;r++)
+        for (int c = 0; c < grid[0].Length; c++)
+            if (grid[r][c] != '#')
+                target++;
+
+    print(grid, 0);
+    var p2 = solveCluster(grid, clusters.ToArray(), 0, target);
     Console.WriteLine($"P2: {p2}");
 }, 8 * 1024 * 1024);
 
 t.Start();
 
-long solve2((int r, int c) curr, int emptyCount)
+long solveCluster(char[][] grid, HashSet<(int r, int c)>[] clusters, int depth, int target)
 {
-    count++;
-    if (emptyCount < best)
-    {
-        print(grid, initialGrid, emptyCount);
-        best = emptyCount;
-        Console.WriteLine(best);
-    }
-    print(grid, initialGrid, 9999999);
-    visited.Add(curr);
-    if (emptyCount == 0)
+    if (clusters.Length == 0)
     {
         return score(grid);
     }
 
-    bool currIsEmpty = grid[curr.r][curr.c] == '.';
-    if (currIsEmpty)
+    var cluster = clusters.First();
+    var results = new List<List<(int r, int c, char ch)>>();
+    fillCluster(grid, cluster, [], results);
+
+    foreach (var result in results)
     {
-        //try all symbols that are valid
-        var poss = getValid(grid, curr.r, curr.c);
-        foreach (var ch in poss)
-        {
-            grid[curr.r][curr.c] = ch;
-            foreach (var d in offsets[ch])
-            {
-                (int r, int c) next = (curr.r + d.dr, curr.c + d.dc);
-                if (visited.Contains(next))
-                    continue;
+        foreach (var piece in result)
+            if (isConnected([], (piece.r, piece.c), result.ToDictionary(tp => (tp.r, tp.c), tp => tp.ch), target))
+                goto skip;
 
-                  var res = solve2(next, emptyCount - 1);
-                if (res >= 0)
-                    return res;
-            }
-            grid[curr.r][curr.c] = '.';
-        }
+        foreach (var piece in result)
+            grid[piece.r][piece.c] = piece.ch;
+
+        var res = solveCluster(grid, clusters[1..], depth + 1, target);
+        if (res >= 0)
+            return res;
+        skip:;
     }
-    else
-    {
-        //follow the current symbol
-        foreach (var d in offsets[grid[curr.r][curr.c]])
-        {
-            var next = (curr.r + d.dr, curr.c + d.dc);
-            if (visited.Contains(next))
-                continue;
-
-            var res = solve2(next, emptyCount);
-            if (res >= 0)
-                return res;
-        }
-    }
-
-    //we've exhausted this path completely we have tried every valid symbol while we were here
-    visited.Remove(curr);
     return -1;
 }
 
+void fillCluster(char[][] grid, HashSet<(int r, int c)> cluster,
+    List<(int r, int c, char ch)> filled,
+    List<List<(int r, int c, char ch)>> results)
+{
+    if (cluster.Count == 0)
+    {
+        results.Add(filled);
+        return;
+    }
+
+    var curr = cluster.First();
+    cluster.Remove(curr);
+    foreach (var ch in getValid(grid, curr.r, curr.c))
+    {
+        grid[curr.r][curr.c] = ch;
+        fillCluster(grid, cluster, [..filled, (curr.r, curr.c, ch)], results);
+    }
+    grid[curr.r][curr.c] = '.';
+    cluster.Add(curr);
+}
+
+HashSet<(int r, int c)> findCluster(char[][] grid, int r, int c)
+{
+    HashSet<(int r, int c)> visited = [];
+    Queue<(int r, int c)> queue = [];
+    queue.Enqueue((r, c));
+    while (queue.Count > 0)
+    {
+        var curr = queue.Dequeue();
+        visited.Add(curr);
+        foreach ((int r, int c) next in offsets['.'].Select(n => (curr.r + n.dr, curr.c + n.dc)))
+            if (grid[next.r][next.c] == '.' && !visited.Contains(next))
+                queue.Enqueue(next);
+    }
+    return visited;
+}
+
+bool isConnected(HashSet<(int r, int c)> visited, (int r, int c) curr, Dictionary<(int r, int c), char> placed, int target)
+{
+    var symbol = placed.ContainsKey(curr) ? placed[curr] : grid[curr.r][curr.c];
+    if (symbol == '.')
+        return false;
+
+    visited.Add(curr);
+    foreach (var n in offsets[symbol].Select(o => (curr.r + o.dr, curr.c + o.dc)))
+        if (visited.Add(n))
+            return isConnected(visited, n, placed, target);
+
+    return visited.Count != target;
+}
+
+void print(char[][] grid, int empty)
+{
+    using (StreamWriter writer = new StreamWriter($"grid{empty}.txt"))
+        for (int r = 1; r < grid.Length - 1; r++)
+            writer.WriteLine(grid[r][1..^1]);
+}
 
 HashSet<char> getValid(char[][] grid, int r, int c)
 {
@@ -201,14 +222,8 @@ long score(char[][] grid)
 {
     long res = 0;
     for (int r = 1; r < grid.Length - 1; r++)
-    {
         for (int c = 1; c < grid.First().Length - 1; c++)
-        {
             if (grid[r][c] != '.' && grid[r][c] != '#')
-            {
                 res += factors[grid[r][c]] * (1 + (r - 1) + 1000 * (c - 1));
-            }
-        }
-    }
     return res;
 }
