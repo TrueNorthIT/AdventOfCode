@@ -4,13 +4,13 @@ char[][] grid =
         .. lines.Select(str => $"#{str}#".ToArray()),
     [   .. Enumerable.Repeat('#', lines.First().Length + 2)]];
 
-var right = "-LF"; var right1 = $"{right}.";
-var left = "-7J"; var left1 = $"{left}.";
-var up = "|JL"; var up1 = $"{up}.";
-var down = "|7F"; var down1 = $"{down}.";
+var right = "-LF"; var right1 = $".{right}";
+var left =  "-7J"; var left1 =  $".{left}";
+var up =    "|JL"; var up1 =    $".{up}";
+var down =  "|7F"; var down1 =  $".{down}";
 
 Dictionary<char, int> factors = new() {
-    { '|', 2}, { '-', 3}, { 'F', 5}, { '7', 7}, { 'L', 11}, { 'J', 13} };
+    { '|', 2 }, { '-', 3 }, { 'F', 5 }, { '7', 7 }, { 'L', 11 }, { 'J', 13 } };
 
 Dictionary<char, List<(int dr, int dc)>> offsets = new() {
     { '|' , [(-1, 0), (1, 0)] },
@@ -22,6 +22,24 @@ Dictionary<char, List<(int dr, int dc)>> offsets = new() {
     { '.' , [(0, -1), (0, 1), (-1, 0), (1, 0)] },
 };
 
+Console.WriteLine($"P1: {solveP1(grid)}");
+
+List<HashSet<(int r, int c)>> clusters = [];
+var gridMap = grid.SelectMany((arr, r) => arr.Select((ch, c) => (ch, (r, c)))).ToDictionary(tp => tp.Item2, tp => tp.ch);
+var allEmpty = gridMap.Where(k => k.Value == '.').Select(k => k.Key).ToHashSet();
+while (allEmpty.Count > 0)
+{
+    var first = allEmpty.First();
+    allEmpty.Remove(first);
+    var cluster = findCluster(grid, first.r, first.c);
+    clusters.Add(cluster);
+}
+
+Thread t = new(() =>
+{
+    Console.WriteLine($"P2: {solveClusters(grid, clusters, 0, gridMap.Count(k => k.Value != '#'), (0,0))}");
+}, 8 * 1024 * 1024);
+t.Start();
 
 long solveP1(char[][] grid)
 {
@@ -49,58 +67,24 @@ long solveP1(char[][] grid)
     return score(grid);
 }
 
-Console.WriteLine($"P1: {solveP1(grid)}");
-
-var initialGrid = grid.Select(arr => arr.ToArray()).ToArray();
-int initialEmpty = grid.Sum(arr => arr.Count('.'));
-print(grid, initialEmpty);
-
-List<HashSet<(int r, int c)>> clusters = [];
-var allEmpty = grid.SelectMany((arr, r) => arr.Select((ch, c) => (ch, r, c)))
-    .Where(tp => tp.ch == '.')
-    .Select(tp => (tp.r, tp.c))
-    .ToHashSet();
-
-while (allEmpty.Count > 0)
+long solveClusters(char[][] grid, List<HashSet<(int r, int c)>> clusters, int depth, int target, (int r, int c) last)
 {
-    var first = allEmpty.First();
-    allEmpty.Remove(first);
-    var cluster = findCluster(grid, first.r, first.c);
-    clusters.Add(cluster);
-}
-
-Thread t = new(() =>
-{
-    int target = 0;
-    for (int r = 0; r < grid.Length;r++)
-        for (int c = 0; c < grid[0].Length; c++)
-            if (grid[r][c] != '#')
-                target++;
-
-    print(grid, 0);
-    var p2 = solveCluster(grid, clusters.ToArray(), 0, target);
-    Console.WriteLine($"P2: {p2}");
-}, 8 * 1024 * 1024);
-
-t.Start();
-
-long solveCluster(char[][] grid, HashSet<(int r, int c)>[] clusters, int depth, int target)
-{
-    if (clusters.Length == 0)
+    if (clusters.Count == 0)
         return score(grid);
 
+    //choose the next cluster to be the one closest to our last one
+    //so we discover loops asap
+    var nextCluster = clusters.MinBy(tp => Math.Abs(last.r - tp.First().r) + Math.Abs(last.c - tp.First().c));
+    clusters.Remove(nextCluster);
     var results = new List<Dictionary<(int r, int c), char>>();
-    fillCluster(grid, clusters[0], [], results);
+    fillCluster(grid, nextCluster, [], results);
 
     foreach (var result in results)
     {
-        foreach (var piece in result)
-            grid[piece.Key.r][piece.Key.c] = piece.Value;
-
         var toCheck = result.Keys.ToHashSet();
         foreach (var piece in result.Keys.Where(toCheck.Contains))
         {
-            (var connected, var visited) = isConnected([], (piece.r, piece.c),target);
+            (var connected, var visited) = isConnected([], (piece.r, piece.c), result, target);
             if (connected)
                 goto skip;
 
@@ -108,12 +92,15 @@ long solveCluster(char[][] grid, HashSet<(int r, int c)>[] clusters, int depth, 
                 toCheck.Remove(v);
         }
 
+        foreach (var piece in result)
+            grid[piece.Key.r][piece.Key.c] = piece.Value;
 
-        var res = solveCluster(grid, clusters[1..], depth + 1, target);
+        var res = solveClusters(grid, clusters, depth + 1, target, nextCluster.First());
         if (res >= 0)
             return res;
         skip:;
     }
+    clusters.Add(nextCluster);
     return -1;
 }
 
@@ -156,15 +143,16 @@ HashSet<(int r, int c)> findCluster(char[][] grid, int r, int c)
     return visited;
 }
 
-(bool connected, HashSet<(int r, int c)> visited) isConnected(HashSet<(int r, int c)> visited, (int r, int c) curr, int target)
+(bool connected, HashSet<(int r, int c)> visited) isConnected(HashSet<(int r, int c)> visited, (int r, int c) curr, Dictionary<(int r, int c), char> placed, int target)
 {
-    if (grid[curr.r][curr.c] == '.')
+    var symbol = placed.ContainsKey(curr) ? placed[curr] : grid[curr.r][curr.c];
+    if (symbol == '.')
         return (false, visited);
 
     visited.Add(curr);
-    foreach (var n in offsets[grid[curr.r][curr.c]].Select(o => (curr.r + o.dr, curr.c + o.dc)))
+    foreach (var n in offsets[symbol].Select(o => (curr.r + o.dr, curr.c + o.dc)))
         if (visited.Add(n))
-            return isConnected(visited, n, target);
+            return isConnected(visited, n, placed, target);
 
     return (visited.Count != target, visited);
 }
@@ -212,7 +200,6 @@ HashSet<char> getValid(char[][] grid, int r, int c)
 
     return poss;
 }
-
 
 long score(char[][] grid)
 {
