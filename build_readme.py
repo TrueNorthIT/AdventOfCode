@@ -473,12 +473,16 @@ def write_site_data(raw: dict, board: Leaderboard, achievements: list[dict]) -> 
 def post_to_haWebhook(leaderboard):
     sortedhackman = number_of_stars(leaderboard)
     webhookstring = str(WEBHOOK_ENDPOINT)
-    requests.post(
-        "https://ha.tnapps.co.uk/api/webhook/"+webhookstring,
-        data=json.dumps(sortedhackman),
-        headers={"Content-Type": "application/json"},
-        timeout=60
-    )
+    try:
+        response = requests.post(
+            "https://ha.tnapps.co.uk/api/webhook/"+webhookstring,
+            data=json.dumps(sortedhackman),
+            headers={"Content-Type": "application/json"},
+            timeout=60
+        )
+        response.raise_for_status()
+    except requests.RequestException:
+        print("Warning: Home Assistant webhook delivery failed; continuing README build.", file=sys.stderr)
 
 # Main script
 if __name__ == "__main__":

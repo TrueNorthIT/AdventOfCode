@@ -1,7 +1,10 @@
 """Offline self-check: python tests/test_build.py (no network, no pytest)."""
 import json
 import sys
+from contextlib import redirect_stderr
+from io import StringIO
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -72,3 +75,33 @@ assert br.assign_branches({"1001": "Alice Example"}, mapping, existing) == {}
 assert mapping == {"1001": "alice-example"}  # input not mutated
 
 print("OK: branch assignment")
+
+# Webhook failures must not prevent the README build or expose the endpoint.
+with patch.object(br, "WEBHOOK_ENDPOINT", "test-endpoint"), patch.object(br.requests, "post") as post:
+    br.post_to_haWebhook(board)
+    post.assert_called_once_with(
+        "https://ha.tnapps.co.uk/api/webhook/test-endpoint",
+        data=json.dumps(br.number_of_stars(board)),
+        headers={"Content-Type": "application/json"},
+        timeout=60,
+    )
+    post.return_value.raise_for_status.assert_called_once()
+
+    for error in (br.requests.exceptions.SSLError("test-endpoint"),
+                  br.requests.exceptions.Timeout("test-endpoint")):
+        post.side_effect = error
+        output = StringIO()
+        with redirect_stderr(output):
+            br.post_to_haWebhook(board)
+        assert "webhook delivery failed" in output.getvalue()
+        assert "test-endpoint" not in output.getvalue()
+
+    post.side_effect = None
+    post.return_value.raise_for_status.side_effect = br.requests.exceptions.HTTPError("test-endpoint")
+    output = StringIO()
+    with redirect_stderr(output):
+        br.post_to_haWebhook(board)
+    assert "webhook delivery failed" in output.getvalue()
+    assert "test-endpoint" not in output.getvalue()
+
+print("OK: webhook delivery")
