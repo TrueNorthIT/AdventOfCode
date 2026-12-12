@@ -1,80 +1,63 @@
 ﻿var rules = File.ReadAllLines("input.txt").Select(line => line.Split(" ") switch {
     var sp => new Rule(   
-        sp[2] == "acc" ? Type.Plus : Type.Minus,
+        sp[2] == "acc" ? '+' : '-',
         long.Parse(sp[sp[2] == "acc" ? 4 : 2]),
         sp.Length == 9 ? sp[7][0] : ' ',
         sp.Length == 9 ? long.Parse(sp[8]) : long.MinValue)
-}).ToList();
+}).ToArray();
 
 var acc = rules.Aggregate(2026L, (acc, rule) => 
     (rule.guard, rule.type, acc > rule.comp, acc < rule.comp) switch {
-        ('>', Type.Plus, true, _)
-        or ('<', Type.Plus, _, true)
-        or (' ', Type.Plus, _, _) 
-            => rule.op + acc,
-        ('>', Type.Minus, true, _)
-        or ('<', Type.Minus, _, true)
-        or (' ', Type.Minus, _, _) 
-            => rule.op - acc,
+           ('>', '+', true, _)
+        or ('<', '+', _, true)
+        or (' ', '+', _, _) 
+        => rule.op + acc,
+           ('>', '-', true, _)
+        or ('<', '-', _, true)
+        or (' ', '-', _, _) 
+        => rule.op - acc,
         _ => acc
 });
 Console.WriteLine($"P1: {acc}");
 
-// *** P2 ***
-// rules
-//   a(n+1) = ap(n) + op
-//   a(n+1) = op - a(n)
-
-// inverted
-//   a(n) = a(n+1) - op
-//   a(n) = op - a(n+1)
-
-// rule is applied if
-//   a(n) <> c(n)
-
-// rewrite in terms of a(n+1)
-//   a(n+1) <> op(n) + comp(n)
-//   a(n+1) >< op(n) - comp(n) : flips sign
-
-HashSet<(long lo, long hi)> canReach = [(2026, 2026)];
-rules.Reverse();
-foreach (var rule in rules)
+var watch = System.Diagnostics.Stopwatch.StartNew();
+List<(long lo, long hi)> canReach = [(2026,2026)];
+foreach (var rule in rules.Reverse())
 {
     if (rule.guard == ' ')
     {
-        canReach = [.. canReach.Select(range => order(anr(rule, range)))];
+        for (int i = 0; i < canReach.Count; i++)
+            canReach[i] = order(an(rule, canReach[i]));
         continue;
     }
 
-    var limit = rule.type == Type.Plus
-        ? rule.op + rule.comp
-        : rule.op - rule.comp;
-
-    (long lo, long hi) appliesTo = 
-        (rule.type == Type.Plus ^ rule.guard == '>')
-            ? appliesTo = (long.MinValue, limit - 1)
-            : appliesTo = (limit + 1, long.MaxValue);
+    (long lo, long hi) ruleRange
+        = (rule.type == '+' ? rule.op + rule.comp : rule.op - rule.comp) switch { var limit =>    
+            (rule.type == '+' ^ rule.guard == '>')
+            ? ruleRange = (long.MinValue, limit - 1)
+            : ruleRange = (limit + 1, long.MaxValue)};
 
     List<(long lo, long hi)> rn = [];
     foreach (var (lo, hi) in canReach)
     {
-        var applyTo = (Math.Max(lo, appliesTo.lo), Math.Min(hi, appliesTo.hi));
-        if (valid(applyTo))
-            rn.Add(order(anr(rule, applyTo)));
+        var mappedRange = (Math.Max(lo, ruleRange.lo), Math.Min(hi, ruleRange.hi));
+        if (any(mappedRange))
+            rn.Add(order(an(rule, mappedRange)));
 
         (long lo, long hi) notMapped = (
             rule.guard == '<' ? Math.Max(lo, rule.comp) : lo, 
             rule.guard == '>' ? Math.Min(hi, rule.comp) : hi);
         
-        if (valid(notMapped))
+        if (any(notMapped))
             rn.Add(notMapped);
     }
     canReach = merge(rn);
 }
+Console.WriteLine($"P2: {canReach.Sum(tp => 1 + (tp.hi - tp.lo))} in {watch.ElapsedMilliseconds}ms");
 
-HashSet<(long lo, long hi)> merge(List<(long lo, long hi)> rn)
+List<(long lo, long hi)> merge(List<(long lo, long hi)> rn)
 {
-    HashSet<(long lo, long hi)> merged = [];
+    List<(long lo, long hi)> merged = [];
     var ordered = rn.OrderBy(x => x.lo).ToArray();
     var curr = ordered[0];
     foreach (var range in ordered.Skip(1))
@@ -82,29 +65,19 @@ HashSet<(long lo, long hi)> merge(List<(long lo, long hi)> rn)
         if (range.lo <= curr.hi + 1)
         {
             curr = (curr.lo, Math.Max(range.hi, curr.hi));
+            continue;
         }
-        else
-        {
-            merged.Add(curr);
-            curr = range;
-        }
+        merged.Add(curr);
+        curr = range;
     }
     merged.Add(curr);
     return merged;
 }
 
-bool valid((long lo, long hi) tp) => tp.lo <= tp.hi;
-(long lo, long hi) order((long lo, long hi) tp) => tp.lo > tp.hi ? (tp.hi, tp.lo) : (tp.lo, tp.hi);
-(long lo, long hi) anr(Rule rule, (long lo, long hi) arn) => (an(rule, arn.lo), an(rule, arn.hi));
-long an(Rule rule, long an1) => rule.type == Type.Plus ? an1 - rule.op : rule.op - an1;
+bool any((long lo, long hi) tp) => tp.lo <= tp.hi;
+(long lo, long hi) order((long lo, long hi) range) => range.lo > range.hi ? (range.hi, range.lo) : range;
+(long lo, long hi) an(Rule rule, (long lo, long hi) an1) => rule.type == '+' 
+    ? (an1.lo - rule.op, an1.hi - rule.op) 
+    : (rule.op - an1.lo, rule.op - an1.hi);
 
-var p2 = canReach.Sum(tp => 1 + (tp.hi - tp.lo));
-Console.WriteLine($"P2: {p2}");
-
-record Rule(Type type, long op, char guard, long comp);
-
-enum Type
-{
-    Plus,
-    Minus,
-}
+record Rule(char type, long op, char guard, long comp);
