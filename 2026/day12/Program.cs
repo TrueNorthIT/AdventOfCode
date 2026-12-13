@@ -1,140 +1,80 @@
-﻿Dictionary<char, (string[] zoom, string[] map)> input =
+﻿using System.Collections.Concurrent;
+
+Dictionary<char, (string[] zoom, string[] map)> input =
     File.ReadAllText("input.txt").Split("\r\n\r\n")
-            .Index().GroupBy(tp => tp.Index / 3, tp => tp.Item).ToDictionary(
-                arr => arr.First()[6],
-                arr => (arr.Skip(1).First().Split("\r\n").ToArray(),
-                        arr.Skip(2).First().Split("\r\n").ToArray()));
+        .Index().GroupBy(tp => tp.Index / 3, tp => tp.Item).ToDictionary(
+            arr => arr.First()[6],
+            arr => (arr.Skip(1).First().Split("\r\n").ToArray(),
+                    arr.Skip(2).First().Split("\r\n").ToArray()));
 
-//cache returns the shortest distance between all boundary points
-Dictionary<(char room, int depth), Dictionary<Point, Dictionary<Point, long>>> cache = [];
+//cache returns the shortest distance from an outer door on a given level to any other outer door
+ConcurrentDictionary<(char room, int depth, Point door), List<(Point p, long d)>> cache = [];
 
+var watch = System.Diagnostics.Stopwatch.StartNew();
 var startDepth = 0;
-var C = Math.Pow(input.First().Value.zoom.Length, 10 - startDepth);
-var results = solve('T', startDepth);
+var C = (long) Math.Pow(input.First().Value.zoom.Length, 10 - startDepth);
 
-var p2 = results.Where(kvp => kvp.Key.c == 0).SelectMany(
-        kvp => kvp.Value.Where(tp => tp.Key.c == C - 1)
-            .Select(tp => (from: kvp.Key, to: tp.Key, distance: tp.Value))).MinBy(tp => tp.distance);
+//exploit the fact the input has a clear pattern by only conisdering the middle as a starting door
+//the general case we solved first you just have to retrieve the possible doors
+//in each step by recursively looking at depth d+1
+var p2 = solve('T', startDepth, new(C / 2, 0));
+Console.WriteLine($"{p2 .Where(r => r.end.c == C - 1).MinBy(r => r.dist)} in {watch.ElapsedMilliseconds}ms");
 
-Console.WriteLine($"From {p2.Item1} to {p2.Item2} in {p2.distance}");
-
-Dictionary<Point, Dictionary<Point,long>> solve(char room, int depth)
+List<(Point end,long dist)> solve(char room, int depth, Point door)
 {
-    if (!cache.TryAdd((room, depth), []))
-        return cache[(room, depth)];
+    if (!cache.TryAdd((room, depth, door), []))
+        return cache[(room, depth, door)];
 
     int S = input[room].map.Length;
-    var G = (long)Math.Pow(S, 10 - depth);
+    long G = (long)Math.Pow(S, 10 - depth);
 
-    if (depth == 9)
+    PriorityQueue<Point, long> queue = new([(door, 0)]);
+    HashSet<Point> visited = [];
+    while (queue.TryDequeue(out Point curr, out long distance))
     {
-        Point[] doors = [   new(S / 2, 0), new(S / 2, S - 1),
-                            new(0, S / 2), new(S - 1, S / 2) ];
+        if (!visited.Add(curr))
+            continue;
 
-        foreach (var door in doors)
-        {
-            Queue<(Point point, int distance)> queue = new([(door, 0)]);
-            HashSet<Point> visited = [];
-            while (queue.Count > 0)
-            {
-                var curr = queue.Dequeue();
-                visited.Add(curr.point);
-                if (door != curr.point && doors.Contains(curr.point))
-                {
-                    if (!cache[(room, depth)].ContainsKey(door))
-                        cache[(room, depth)][door] = [];
-
-                    cache[(room, depth)][door].Add(curr.point, curr.distance);
-                }
-
-                foreach (var os in new Point[] { new(0, -1), new(0, 1), new(-1, 0), new(1, 0)})
-                {
-                    var n = add(curr.point, os);
-                    if (    n.r >= 0 && n.r < S
-                            &&  n.c >= 0 && n.c < S
-                            &&  input[room].map[n.r][(int)n.c] == '.'
-                            &&  !visited.Contains(n))
-                        queue.Enqueue((n, curr.distance + 1));
-                }
-            }
-        }
+        if (door != curr && isEdge(curr, G))
+            cache[(room, depth, door)].Add((curr, distance));
+        else
+            queue.EnqueueRange(depth switch { 
+                9 =>    moves(curr).Where(move => input[room].map[move.r][(int)move.c] switch { var map =>
+                            inBound(move, S) && map == '.' })
+                        .Select(p => (p, distance + 1)),
+                _ =>    div(curr, G / S) switch { var id => 
+                        input[room].zoom[id.r][(int)id.c] switch { var zoom =>
+                            solve(zoom, depth + 1, mod(curr, G / S)).Select(i =>
+                                (add(i.end, mult(id, G / S)), distance + i.dist))
+                        .Concat(
+                            adjacent(curr, S) switch { var adj
+                                when inBound(adj, G) => [(adj, distance + 1)],
+                                _ => []
+                    })}}});
     }
-    else
-    {
-        HashSet<Point> doors =
-            Enumerable.Range(0, S).SelectMany( 
-                n => new Point[] { new (n, 0), new (n, S - 1), new (0, n), new (S - 1, n) })
-            .Where(p => p.r == 0 || (p.r == S - 1) || p.c == 0 || (p.c == S - 1)).ToArray()
-            .SelectMany(p => solve(input[room].zoom[p.r][(int)p.c], depth + 1)
-                .Select(k => add(k.Key,mult(p, G / S)))
-                .Where(k => k.r == 0 || k.r == G - 1 || k.c == 0 || k.c == G - 1))
-            .ToHashSet();
 
-        //start a dfs each of the doors
-        //add the distance between all reachable pairs
-        foreach (var door in doors)
-        {
-            //door is already scaled
-            //queue up a move to that point
-            PriorityQueue<Point, long> queue = new([(door, 0)]);
-            Dictionary<Point, long> visited = [];
-            while (queue.TryDequeue(out Point curr, out long distance))
-            {
-                visited[curr] = distance;
-                if (door != curr && doors.Contains(curr))
-                {
-                    //we have an edge to edge location to keep
-                    if (!cache[(room, depth)].ContainsKey(door))
-                        cache[(room, depth)][door] = [];
-
-                    if (!cache[(room, depth)][door].ContainsKey(curr))
-                        cache[(room, depth)][door].Add(curr, distance);
-
-                    continue;
-                }
-
-                var id = div(curr, G / S);
-                var id1 = mod(curr, G / S);
-                if (solve(input[room].zoom[id.r][(int)id.c], depth + 1).ContainsKey(id1))
-                {
-                    foreach (var i in solve(input[room].zoom[id.r][(int)id.c], depth + 1)[id1])
-                    {
-                        var toScaled = add(i.Key, mult(new(id.r, id.c), G / S));
-                        if (!visited.ContainsKey(toScaled))
-                            queue.Enqueue(toScaled, distance + i.Value);
-                    }
-                }
-                //and try moving to the door directly adjacent
-                var adj = adjacent(curr,S);
-                if (adj.r >= 0 && adj.c >= 0 && adj.r < G && adj.c < G
-                    && !visited.ContainsKey(adj))
-                    queue.Enqueue(adj, distance + 1);
-            }
-        }
-    }
-    return cache[(room, depth)];
+    Console.WriteLine($"Solved for depth {depth}, room {room}, found {cache[(room, depth, door)].Count} entries and exits in {watch.ElapsedMilliseconds}ms");
+    return cache[(room, depth, door)];
 }
 
 Point adjacent(Point door, long S) {
-    Point ext;
-    if (door.r % S == (S / 2))
-        if (door.c % S == 0)
-            ext = new(door.r, door.c - 1);
-        else if (door.c % S == S - 1)
-            ext = new(door.r, door.c + 1);
-        else throw new();
-    else if (door.c % S == (S / 2))
-        if (door.r % S == 0)
-            ext = new(door.r - 1, door.c);
-        else if (door.r % S == S - 1)
-            ext = new(door.r + 1, door.c);
-        else throw new();
-    else throw new();
-    return ext;
+if (door.r % S == (S / 2))
+    if (door.c % S == 0)
+        return new(door.r, door.c - 1);
+    else
+        return new(door.r, door.c + 1);
+else
+    if (door.r % S == 0)
+        return new(door.r - 1, door.c);
+    else
+        return new(door.r + 1, door.c);
 }
 
-Point mod(Point p, long o) => new Point(p.r % o, p.c % o);
-Point div(Point p, long o) => new Point(p.r / o, p.c / o);
-Point mult(Point p, long o) => new Point(o * p.r, o * p.c);
-Point add(Point p1, Point p2) => new Point(p1.r + p2.r, p1.c + p2.c); 
+bool isEdge(Point p, long G) => p.r == 0 || p.r == G - 1 || p.c == 0 || p.c == G - 1;
+bool inBound(Point p, long B) => p.r >= 0 && p.r < B && p.c >= 0 && p.c < B;
+IEnumerable<Point> moves(Point c) => new Point[] { new(0, -1), new(0, 1), new(-1, 0), new(1, 0) }.Select(o => add(c, o));
+Point mod(Point p, long o) => new(p.r % o, p.c % o);
+Point div(Point p, long o) => new(p.r / o, p.c / o);
+Point mult(Point p, long o) => new(o * p.r, o * p.c);
+Point add(Point p1, Point p2) => new(p1.r + p2.r, p1.c + p2.c);
 record struct Point(long r, long c);
