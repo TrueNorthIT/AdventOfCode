@@ -64,7 +64,7 @@ List<(long lo, long hi)> merge(List<(long lo, long hi)> rn)
     {
         if (range.lo <= curr.hi + 1)
         {
-            curr = (curr.lo, Math.Max(range.hi, curr.hi));
+            curr = (curr.lo, range.hi);
             continue;
         }
         merged.Add(curr);

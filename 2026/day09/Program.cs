@@ -4,10 +4,6 @@ char[][] grid =
         .. lines.Select(str => $"#{str}#".ToArray()),
     [   .. Enumerable.Repeat('#', lines.First().Length + 2)]];
 
-var right = "-LF"; var right1 = $".{right}";
-var left =  "-7J"; var left1 =  $".{left}";
-var up =    "|JL"; var up1 =    $".{up}";
-var down =  "|7F"; var down1 =  $".{down}";
 
 Dictionary<char, int> factors = new() {
     { '|', 2 }, { '-', 3 }, { 'F', 5 }, { '7', 7 }, { 'L', 11 }, { 'J', 13 } };
@@ -21,6 +17,10 @@ Dictionary<char, List<(int dr, int dc)>> offsets = new() {
     { 'J' , [(0, -1), (-1, 0)] },
     { '.' , [(0, -1), (0, 1), (-1, 0), (1, 0)] },
 };
+var right = "-LF"; var right1 = $".{right}";
+var left =  "-7J"; var left1 =  $".{left}";
+var up =    "|JL"; var up1 =    $".{up}";
+var down =  "|7F"; var down1 =  $".{down}";
 
 Console.WriteLine($"P1: {solveP1(grid)}");
 
@@ -35,8 +35,7 @@ while (allEmpty.Count > 0)
     clusters.Add(cluster);
 }
 
-Thread t = new(() =>
-{
+Thread t = new(() =>{
     Console.WriteLine($"P2: {solveClusters(grid, clusters, 0, gridMap.Count(k => k.Value != '#'), (0,0))}");
 }, 8 * 1024 * 1024);
 t.Start();

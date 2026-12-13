@@ -23,17 +23,14 @@ Dictionary<Point, Dictionary<Point,long>> solve(char room, int depth)
     if (!cache.TryAdd((room, depth), []))
         return cache[(room, depth)];
 
-    long S = input[room].map.Length;
+    int S = input[room].map.Length;
     var G = (long)Math.Pow(S, 10 - depth);
 
     if (depth == 9)
     {
-        //doors are fixed at this depth
         Point[] doors = [   new(S / 2, 0), new(S / 2, S - 1),
                             new(0, S / 2), new(S - 1, S / 2) ];
 
-        //start a dfs each of the doors
-        //add the distance between all reachable pairs
         foreach (var door in doors)
         {
             Queue<(Point point, int distance)> queue = new([(door, 0)]);
@@ -48,7 +45,6 @@ Dictionary<Point, Dictionary<Point,long>> solve(char room, int depth)
                         cache[(room, depth)][door] = [];
 
                     cache[(room, depth)][door].Add(curr.point, curr.distance);
-
                 }
 
                 foreach (var os in new Point[] { new(0, -1), new(0, 1), new(-1, 0), new(1, 0)})
@@ -66,7 +62,8 @@ Dictionary<Point, Dictionary<Point,long>> solve(char room, int depth)
     else
     {
         HashSet<Point> doors =
-            Enumerable.Range(0, (int) S).SelectMany( n => new Point[] { new (n, 0), new (n, S - 1), new (0, n), new (S - 1, n) })
+            Enumerable.Range(0, S).SelectMany( 
+                n => new Point[] { new (n, 0), new (n, S - 1), new (0, n), new (S - 1, n) })
             .Where(p => p.r == 0 || (p.r == S - 1) || p.c == 0 || (p.c == S - 1)).ToArray()
             .SelectMany(p => solve(input[room].zoom[p.r][(int)p.c], depth + 1)
                 .Select(k => add(k.Key,mult(p, G / S)))
@@ -107,9 +104,8 @@ Dictionary<Point, Dictionary<Point,long>> solve(char room, int depth)
                             queue.Enqueue(toScaled, distance + i.Value);
                     }
                 }
-                //and try moving to any doors on the next grid over
+                //and try moving to the door directly adjacent
                 var adj = adjacent(curr,S);
-                //can never go out of the bounds of our current grid
                 if (adj.r >= 0 && adj.c >= 0 && adj.r < G && adj.c < G
                     && !visited.ContainsKey(adj))
                     queue.Enqueue(adj, distance + 1);
