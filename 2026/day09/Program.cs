@@ -1,62 +1,53 @@
-﻿var lines = File.ReadAllLines("input.txt");
-char[][] grid = 
-    [[  .. Enumerable.Repeat('#', lines.First().Length + 2)], 
-        .. lines.Select(str => $"#{str}#".ToArray()),
-    [   .. Enumerable.Repeat('#', lines.First().Length + 2)]];
+﻿using System.Diagnostics;
+var lines = File.ReadAllLines("input.txt");
+char[,] grid = new char[lines.Length + 2, lines[0].Length + 2];
+for (int r = 0;  r < lines.Length; r++)
+    for (int c = 0; c < lines[0].Length; c++)
+        grid[r + 1, c + 1] = lines[r][c] == '#' ? (char)0 : lines[r][c];
 
+const int RPACK = 1 << 16;
+(int R, int C) = (grid.GetLength(0), grid.GetLength(1));
+Point[,] ends = new Point[R,C];
 
-Dictionary<char, int> factors = new() {
-    { '|', 2 }, { '-', 3 }, { 'F', 5 }, { '7', 7 }, { 'L', 11 }, { 'J', 13 } };
-
-Dictionary<char, List<(int dr, int dc)>> offsets = new() {
-    { '|' , [(-1, 0), (1, 0)] },
-    { '-' , [(0, -1), (0, 1)] },
-    { '7' , [(0, -1), (1, 0)] },
-    { 'F' , [(0, 1), (1, 0)] },
-    { 'L' , [(0, 1), (-1, 0)] },
-    { 'J' , [(0, -1), (-1, 0)] },
-    { '.' , [(0, -1), (0, 1), (-1, 0), (1, 0)] },
+int factors(char ch) => ch switch {
+      '|' => 2, '-' => 3, 'F' => 5, '7' => 7, 'L' => 11, 'J' => 13,
 };
-var right = "-LF"; var right1 = $".{right}";
-var left =  "-7J"; var left1 =  $".{left}";
-var up =    "|JL"; var up1 =    $".{up}";
-var down =  "|7F"; var down1 =  $".{down}";
+  
+string[,,,] valid = new string[8, 8, 8, 8];
 
-Console.WriteLine($"P1: {solveP1(grid)}");
-
-List<HashSet<(int r, int c)>> clusters = [];
-var gridMap = grid.SelectMany((arr, r) => arr.Select((ch, c) => (ch, (r, c)))).ToDictionary(tp => tp.Item2, tp => tp.ch);
-var allEmpty = gridMap.Where(k => k.Value == '.').Select(k => k.Key).ToHashSet();
-while (allEmpty.Count > 0)
+Thread t = new(() =>
 {
-    var first = allEmpty.First();
-    allEmpty.Remove(first);
-    var cluster = findCluster(grid, first.r, first.c);
-    clusters.Add(cluster);
-}
-
-Thread t = new(() =>{
-    Console.WriteLine($"P2: {solveClusters(grid, clusters, 0, gridMap.Count(k => k.Value != '#'), (0,0))}");
-}, 8 * 1024 * 1024);
+    Stopwatch watch = Stopwatch.StartNew();
+    fillValidTable();
+    Console.WriteLine($"Filled valid table in {watch.ElapsedMilliseconds}ms");
+    Console.WriteLine($"P1: {solveP1(grid)} at {watch.ElapsedMilliseconds}ms");
+    buildChains(grid);
+    Console.WriteLine($"Built chains in {watch.ElapsedMilliseconds}ms");
+    var solveOrder = findInClusterOrder(grid);
+    Console.WriteLine($"Found cluster order at {watch.ElapsedMilliseconds}ms");
+    var p2 = solveChains(grid, solveOrder);
+    Console.WriteLine($"P2 answer {p2} at {watch.ElapsedMilliseconds}ms");
+    print(grid, "solved");
+}, 4 * 1024 * 1024);
 t.Start();
 
-long solveP1(char[][] grid)
+long solveP1(char[,] grid)
 {
     bool any;
     do
     {
         any = false;
-        for (int r = 1; r < grid.Length - 1; r++)
+        for (int r = 1; r < R - 1; r++)
         {
-            for (int c = 1; c < grid.First().Length - 1; c++)
+            for (int c = 1; c < C - 1; c++)
             {
-                if (grid[r][c] != '.')
+                if (grid[r,c] != '.')
                     continue;
 
-                var valid = getValid(grid, r, c);
-                if (valid.Count == 1)
+                var valid = getValidFromTable(grid, r, c);
+                if (valid.Length == 1)
                 {
-                    grid[r][c] = valid.First();
+                    grid[r,c] = valid[0];
                     any = true;
                 }
             }
@@ -66,146 +57,293 @@ long solveP1(char[][] grid)
     return score(grid);
 }
 
-long solveClusters(char[][] grid, List<HashSet<(int r, int c)>> clusters, int depth, int target, (int r, int c) last)
+void buildChains(char[,] grid)
 {
-    if (clusters.Count == 0)
-        return score(grid);
+    HashSet<Point> endsToVisit = [];
+    for (int r = 0; r < R; r++)
+        for (int c = 0; c < C; c++)
+            if (grid[r, c] != 0 && grid[r, c] != '.' 
+                    && adjacent(grid[r, c], Point.Create(r, c)) is (var o1, var o2)
+                    && (grid[o1.r, o1.c] == '.' || grid[o2.r, o2.c] == '.'))
+                endsToVisit.Add(Point.Create(r, c));
 
-    //choose the next cluster to be the one closest to our last one
-    //so we discover loops asap
-    var nextCluster = clusters.MinBy(tp => Math.Abs(last.r - tp.First().r) + Math.Abs(last.c - tp.First().c));
-    clusters.Remove(nextCluster);
-    var results = new List<Dictionary<(int r, int c), char>>();
-    fillCluster(grid, nextCluster, [], results);
-
-    foreach (var result in results)
+    while (endsToVisit.Count > 0)
     {
-        var toCheck = result.Keys.ToHashSet();
-        foreach (var piece in result.Keys.Where(toCheck.Contains))
+        var end = endsToVisit.First();
+        endsToVisit.Remove(end);
+        var curr = end;
+        var last = Point.Create(0, 0);
+    repeat:;
+        var (o1, o2) = adjacent(grid[curr.r,curr.c], curr);
+        if (grid[o1.r,o1.c] != '.' && o1 != last)
         {
-            (var connected, var visited) = isConnected([], (piece.r, piece.c), result, target);
-            if (connected)
-                goto skip;
-
-            foreach (var v in visited)
-                toCheck.Remove(v);
+            (curr, last) = (o1, curr);
+            goto repeat;
         }
-
-        foreach (var piece in result)
-            grid[piece.Key.r][piece.Key.c] = piece.Value;
-
-        var res = solveClusters(grid, clusters, depth + 1, target, nextCluster.First());
-        if (res >= 0)
-            return res;
-        skip:;
+        if (grid[o2.r,o2.c] != '.' && o2 != last)
+        {
+            (curr, last) = (o2, curr);
+            goto repeat;
+        }
+        endsToVisit.Remove(curr);
+        ends[curr.r,curr.c] = end;
+        ends[end.r,end.c] = curr;
     }
-    clusters.Add(nextCluster);
+}
+
+long solveChains(char[,] grid, Span<Point> toVisit)
+{
+    var curr = toVisit[0];
+    foreach (var ch in getValidFromTable(grid, curr.r, curr.c))
+    {
+        var res = -1L;
+        grid[curr.r,curr.c] = ch;
+        (var o1, var o2) = adjacent(ch, curr);
+        
+        Point? pipe1 = grid[o1.r,o1.c] != '.'
+            ? o1
+            : null;
+
+        Point? pipe2 = grid[o2.r,o2.c] != '.'
+            ? o2
+            : null;
+
+        var pipes = (pipe1: pipe1 == null ? pipe2 : pipe1, pipe2);
+        var pipeCount = (pipe1 != null ? 1 : 0) + (pipe2 != null ? 1 : 0);
+        
+        switch (pipeCount)
+        {
+            case 0:
+                ends[curr.r,curr.c] = curr;
+                res = solveChains(grid, toVisit[1..]);
+                ends[curr.r,curr.c] = Point.Create(0,0);
+                break;
+            case 1:
+                var end = ends[pipes.pipe1.Value.r,pipes.pipe1.Value.c];
+                //point our newly added end, to the end of what we have joined on to
+                ends[curr.r,curr.c] = end;
+                //point the end of what we have joined to our newly added end
+                ends[end.r,end.c] = curr;
+                res = solveChains(grid, toVisit[1..]);
+                ends[curr.r,curr.c] = new(0);
+                ends[end.r,end.c] = pipes.pipe1.Value;
+                break;
+            case 2:
+                var end0 = ends[pipes.pipe1.Value.r,pipes.pipe1.Value.c];
+                var end1 = ends[pipes.pipe2.Value.r,pipes.pipe2.Value.c];
+                if (end0.r == pipes.pipe2.Value.r && end0.c == pipes.pipe2.Value.c)
+                {
+                    //we are done
+                    if (toVisit.Length == 1)
+                        return score(grid);
+                }
+                else
+                {
+                    //join the pipes
+                    ends[end0.r,end0.c] = end1;
+                    ends[end1.r,end1.c] = end0;
+                    res = solveChains(grid, toVisit[1..]);
+                    //unjoin the pipes
+                    ends[end0.r,end0.c] = pipes.pipe1.Value;
+                    ends[end1.r,end1.c] = pipes.pipe2.Value;
+                }
+                break;
+            default: throw new();
+
+        }
+        if (res != -1)
+            return res;
+    }
+    grid[curr.r, curr.c] = '.';
     return -1;
 }
-
-void fillCluster(char[][] grid, HashSet<(int r, int c)> cluster,
-    Dictionary<(int r, int c), char> filled,
-    List<Dictionary<(int r, int c), char>> results)
+Span<Point> findInClusterOrder(char[,] grid)
 {
-    if (cluster.Count == 0)
+    List<Point> res = [];
+    HashSet<Point> visited = [];
+    for (int r = 0; r < R; r++)
     {
-        results.Add(filled.ToDictionary(kvp => kvp.Key, kvp => kvp.Value));
-        return;
-    }
+        for (int c = 0; c < C; c++)
+        {
+            if (grid[r,c] == '.')
+            {
+                var p = Point.Create(r, c);
+                if (visited.Contains(p))
+                    continue;
 
-    var curr = cluster.First();
-    cluster.Remove(curr);
-    foreach (var ch in getValid(grid, curr.r, curr.c))
+                visited.Add(p);
+                Queue<Point> queue = [];
+                queue.Enqueue(p);
+                while (queue.Count > 0)
+                {
+                    var curr = queue.Dequeue();
+                    res.Add(curr);
+                    visited.Add(curr);
+                    for (int d = 0; d < 4; d++)
+                    {
+                        var next = d switch {
+                            0 => new Point(curr.p + RPACK),
+                            1 => new Point(curr.p - RPACK),
+                            2 => new Point(curr.p + 1),
+                            3 => new Point(curr.p - 1),
+                        };
+                        if (grid[next.r,next.c] == '.' && !visited.Contains(next))
+                        {
+                            visited.Add(next);
+                            queue.Enqueue(next);
+                        }
+
+                    }
+                }
+            }
+        }
+    }
+    return res.ToArray();
+}
+
+void print(char[,] grid, object name)
+{
+    using (StreamWriter writer = new StreamWriter($"grid{name}.txt"))
+    for (int r = 1; r < R - 1; r++)
     {
-        grid[curr.r][curr.c] = ch;
-        filled.Add(curr, ch);
-        fillCluster(grid, cluster, filled, results);
-        filled.Remove(curr);
+        for (int c = 1; c < C - 1; c++)
+            writer.Write(grid[r,c]);
+        writer.WriteLine();
     }
-    grid[curr.r][curr.c] = '.';
-    cluster.Add(curr);
 }
 
-HashSet<(int r, int c)> findCluster(char[][] grid, int r, int c)
+(Point p, Point q) adjacent(char ch, Point p) => ch switch {
+    '|' => (new(p.p - RPACK), new(p.p + RPACK)),
+    '-' => (new(p.p - 1), new(p.p + 1)),
+    '7' => (new(p.p - 1), new(p.p + RPACK)),
+    'F' => (new(p.p + 1), new(p.p + RPACK)),
+    'L' => (new(p.p - RPACK), new(p.p + 1)),
+    'J' => (new(p.p - RPACK), new(p.p - 1)),
+};
+
+bool right(char ch) => ch switch {
+    '-' => true,
+    'L' => true,
+    'F' => true,
+    _ => false
+};
+bool right1(char ch) => right(ch) || ch == '.';
+bool left(char ch) => ch switch {
+    '-' => true,
+    '7' => true,
+    'J' => true,
+    _ => false
+};
+bool left1(char ch) => left(ch) || ch == '.';
+bool up(char ch) => ch switch {
+    '|' => true,
+    'J' => true,
+    'L' => true,
+    _ => false
+};
+bool up1(char ch) => up(ch) || ch == '.';
+bool down(char ch) => ch switch {
+    '|' => true,
+    '7' => true,
+    'F' => true,
+    _ => false
+};
+bool down1(char ch) => down(ch) || ch == '.';
+
+int indexOf(char ch) => ch switch {
+    '-' => 0,
+    '|' => 1,
+    'L' => 2,
+    'J' => 3,
+    'F' => 4,
+    '7' => 5,
+    '.' => 6,
+    _ => 7,
+};
+char charOf(int i) => i switch {
+    0 => '-',
+    1 => '|',
+    2 => 'L',
+    3 => 'J',
+    4 => 'F',
+    5 => '7',
+    6 => '.',
+    7 => (char)0,
+};
+
+void fillValidTable()
 {
-    HashSet<(int r, int c)> visited = [];
-    Queue<(int r, int c)> queue = [];
-    queue.Enqueue((r, c));
-    while (queue.Count > 0)
-    {
-        var curr = queue.Dequeue();
-        visited.Add(curr);
-        foreach ((int r, int c) next in offsets['.'].Select(n => (curr.r + n.dr, curr.c + n.dc)))
-            if (grid[next.r][next.c] == '.' && !visited.Contains(next))
-                queue.Enqueue(next);
-    }
-    return visited;
+    for (int i0 = 0; i0 < 8; i0++)
+        for (int i1 = 0; i1 < 8; i1++)
+            for (int i2 = 0; i2 < 8; i2++)
+                for (int i3 = 0; i3 < 8; i3++)
+                {
+                    char[,] grid = new char[3, 3];
+                    grid[0, 1] = charOf(i0);
+                    grid[2, 1] = charOf(i1);
+                    grid[1, 2] = charOf(i2);
+                    grid[1, 0] = charOf(i3);
+                    valid[i0, i1, i2, i3] = String.Join("", getValid(grid, 1, 1));
+                }
 }
+string getValidFromTable(char[,] grid, int r, int c) => 
+    valid[indexOf(grid[r - 1, c]), 
+    indexOf(grid[r + 1, c]), 
+    indexOf(grid[r, c + 1]), 
+    indexOf(grid[r, c - 1])] ?? "";
 
-(bool connected, HashSet<(int r, int c)> visited) isConnected(HashSet<(int r, int c)> visited, (int r, int c) curr, Dictionary<(int r, int c), char> placed, int target)
+HashSet<char> getValid(char[,] grid, int r, int c)
 {
-    var symbol = placed.ContainsKey(curr) ? placed[curr] : grid[curr.r][curr.c];
-    if (symbol == '.')
-        return (false, visited);
-
-    visited.Add(curr);
-    foreach (var n in offsets[symbol].Select(o => (curr.r + o.dr, curr.c + o.dc)))
-        if (visited.Add(n))
-            return isConnected(visited, n, placed, target);
-
-    return (visited.Count != target, visited);
-}
-
-void print(char[][] grid, int empty)
-{
-    using (StreamWriter writer = new StreamWriter($"grid{empty}.txt"))
-        for (int r = 1; r < grid.Length - 1; r++)
-            writer.WriteLine(grid[r][1..^1]);
-}
-
-HashSet<char> getValid(char[][] grid, int r, int c)
-{
+    //pretty slow way but we just use this to pre-populate a 4 dimensional table
+    //to look up the valid chars for a given set of neighbours
     var poss = new HashSet<char>("-|LJF7");
     
-    if (!right1.Contains(grid[r][c - 1]) || !left1.Contains(grid[r][c + 1]))
+    if (!right1(grid[r,c - 1]) || !left1(grid[r,c + 1]))
         poss.Remove('-');
-    if (down.Contains(grid[r-1][c]) || up.Contains(grid[r+1][c]))
+    if (down(grid[r-1,c]) || up(grid[r+1,c]))
         poss.Remove('-');
 
-    if (!down1.Contains(grid[r - 1][c]) || !up1.Contains(grid[r+1][c]))
+    if (!down1(grid[r - 1,c]) || !up1(grid[r+1,c]))
         poss.Remove('|');
-    if (right.Contains(grid[r][c - 1]) || left.Contains(grid[r][c + 1]))
+    if (right(grid[r,c - 1]) || left(grid[r,c + 1]))
         poss.Remove('|');
 
-    if (!down1.Contains(grid[r - 1][c]) || !left1.Contains(grid[r][c + 1]))
+    if (!down1(grid[r - 1,c]) || !left1(grid[r,c + 1]))
         poss.Remove('L');
-    if (right.Contains(grid[r][c - 1]) || up.Contains(grid[r + 1][c]))
+    if (right(grid[r,c - 1]) || up(grid[r + 1,c]))
         poss.Remove('L');
 
-    if (!down1.Contains(grid[r - 1][c]) || !right1.Contains(grid[r][c - 1]))
+    if (!down1(grid[r - 1,c]) || !right1(grid[r,c - 1]))
         poss.Remove('J');
-    if (left.Contains(grid[r][c + 1]) || up.Contains(grid[r + 1][c]))
+    if (left(grid[r,c + 1]) || up(grid[r + 1,c]))
         poss.Remove('J');
 
-    if (!up1.Contains(grid[r + 1][c]) || !left1.Contains(grid[r][c + 1]))
+    if (!up1(grid[r + 1,c]) || !left1(grid[r,c + 1]))
         poss.Remove('F');
-    if (right.Contains(grid[r][c - 1]) || down.Contains(grid[r - 1][c]))
+    if (right(grid[r,c - 1]) || down(grid[r - 1,c]))
         poss.Remove('F');
 
-    if (!up1.Contains(grid[r + 1][c]) || !right1.Contains(grid[r][c - 1]))
+    if (!up1(grid[r + 1,c]) || !right1(grid[r,c - 1]))
         poss.Remove('7');
-    if (left.Contains(grid[r][c + 1]) || down.Contains(grid[r - 1][c]))
+    if (left(grid[r,c + 1]) || down(grid[r - 1,c]))
         poss.Remove('7');
 
     return poss;
 }
 
-long score(char[][] grid)
+long score(char[,] grid)
 {
     long res = 0;
-    for (int r = 1; r < grid.Length - 1; r++)
-        for (int c = 1; c < grid.First().Length - 1; c++)
-            if (grid[r][c] != '.' && grid[r][c] != '#')
-                res += factors[grid[r][c]] * (1 + (r - 1) + 1000 * (c - 1));
+    for (int r = 1; r < R - 1; r++)
+        for (int c = 1; c < C - 1; c++)
+            if (grid[r,c] != '.' && grid[r,c] != 0)
+                res += factors(grid[r,c]) * (1 + (r - 1) + 1000 * (c - 1));
     return res;
+}
+
+record struct Point(int p)
+{
+    public static Point Create(int r, int c) => new((r << 16) | c);
+    public readonly int r => p >> 16;
+    public readonly int c => p & 0xFFFF;
 }
