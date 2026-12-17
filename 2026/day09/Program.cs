@@ -1,12 +1,16 @@
 ﻿using System.Diagnostics;
 var lines = File.ReadAllLines("input.txt");
-char[,] grid = new char[lines.Length + 2, lines[0].Length + 2];
-for (int r = 0;  r < lines.Length; r++)
-    for (int c = 0; c < lines[0].Length; c++)
-        grid[r + 1, c + 1] = lines[r][c] == '#' ? (char)0 : lines[r][c];
+(int R, int C) = (lines.Length + 2, lines[0].Length + 2);
+char[,] parse()
+{
+    char[,] grid = new char[lines.Length + 2, lines[0].Length + 2];
+    for (int r = 0; r < lines.Length; r++)
+        for (int c = 0; c < lines[0].Length; c++)
+            grid[r + 1, c + 1] = lines[r][c] == '#' ? (char)0 : lines[r][c];
+    return grid;
+}
 
 const int RPACK = 1 << 16;
-(int R, int C) = (grid.GetLength(0), grid.GetLength(1));
 Point[,] ends = new Point[R,C];
 
 int factors(char ch) => ch switch {
@@ -18,15 +22,21 @@ string[,,,] valid = new string[8, 8, 8, 8];
 Thread t = new(() =>
 {
     Stopwatch watch = Stopwatch.StartNew();
-    fillValidTable();
-    Console.WriteLine($"Filled valid table in {watch.ElapsedMilliseconds}ms");
-    Console.WriteLine($"P1: {solveP1(grid)} at {watch.ElapsedMilliseconds}ms");
-    buildChains(grid);
-    Console.WriteLine($"Built chains in {watch.ElapsedMilliseconds}ms");
-    var solveOrder = findInClusterOrder(grid);
-    Console.WriteLine($"Found cluster order at {watch.ElapsedMilliseconds}ms");
-    var p2 = solveChains(grid, solveOrder);
-    Console.WriteLine($"P2 answer {p2} at {watch.ElapsedMilliseconds}ms");
+    char[,] grid = null;
+    for (int i = 0; i < 100; i++)
+    {
+        grid = parse();
+        fillValidTable();
+        Console.WriteLine($"Filled valid table in {watch.ElapsedMilliseconds}ms");
+        Console.WriteLine($"P1: {solveP1(grid)} at {watch.ElapsedMilliseconds}ms");
+        buildChains(grid);
+        Console.WriteLine($"Built chains in {watch.ElapsedMilliseconds}ms");
+        var solveOrder = findInClusterOrder(grid);
+        Console.WriteLine($"Found cluster order at {watch.ElapsedMilliseconds}ms");
+        var p2 = solveChains(grid, solveOrder);
+        Console.WriteLine($"P2 answer {p2} at {watch.ElapsedMilliseconds}ms");
+    }
+    Console.WriteLine($"Average solve time {watch.ElapsedMilliseconds / 100}ms");
     print(grid, "solved");
 }, 4 * 1024 * 1024);
 t.Start();
@@ -171,7 +181,6 @@ Span<Point> findInClusterOrder(char[,] grid)
                 if (visited.Contains(p))
                     continue;
 
-                visited.Add(p);
                 Queue<Point> queue = [];
                 queue.Enqueue(p);
                 while (queue.Count > 0)
