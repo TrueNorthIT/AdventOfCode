@@ -1,4 +1,6 @@
-﻿var input = File.ReadAllText("input.txt").Split("\r\n\r\n")
+﻿using System.Diagnostics;
+
+var input = File.ReadAllText("input.txt").Split("\r\n\r\n")
     .Select(grid => grid.Split("\r\n").SelectMany((line, r) => line.Select((ch, c) => ((r, c), ch)))
     .ToDictionary(tp => tp.Item1, tp => tp.ch)).ToArray();
 
@@ -7,15 +9,16 @@
 
 var moves = new (int dr, int dc)[] { (0, -1), (0, 1), (-1, 0), (1, 0) };
 
+Stopwatch watch = Stopwatch.StartNew();
 long p1 = input.Aggregate(1, (s, grid) => 
         s * find(grid, 'S').Zip(find(grid, '@')).Sum(tp => distances(grid, tp.First)[tp.Second]));
 
-Console.WriteLine($"P1: {p1}");
+Console.WriteLine($"P1: {p1} in {watch.ElapsedMilliseconds}ms");
 
 long p2 = input.Aggregate(1, (s, grid) => 
         s * findNearest(grid, find(grid, 'S').Select(tp => distances(grid, tp)).ToArray(), find(grid, '@')));
 
-Console.WriteLine($"P2: {p2}");
+Console.WriteLine($"P2: {p2} in {watch.ElapsedMilliseconds}ms");
 
 Dictionary<(int r, int c), int> distances(Dictionary<(int r, int c), char> grid, (int r, int c) end)
 {
@@ -43,7 +46,13 @@ int findNearest(Dictionary<(int r, int c), char> grid, Dictionary<(int r, int c)
 {
     //we prioritise by the min. distance any of our items can reach the shelter by
     //the global min is the max of all movers
-    int min((int r, int c)[] key) => key.Zip(distances).Max(tp => tp.Second[tp.First]);
+    int min((int r, int c)[] key)
+    {
+        int max = int.MinValue;
+        for (int i = 0; i < distances.Length; i++)
+            max = Math.Max(max, distances[i][key[i]]);
+        return max;
+    }
 
     PriorityQueue<((int r, int c)[] key, int moved), int > queue = new([((starts, 0), min(starts))]);
     HashSet<(int r, int c)[]> visited = new(new Compare());

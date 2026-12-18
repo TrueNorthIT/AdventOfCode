@@ -6,8 +6,14 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
-
-  <ItemGroup>
+	<PropertyGroup>
+		<PublishAot>true</PublishAot>
+		<!-- optional: favour speed over size -->
+		<OptimizationPreference>Speed</OptimizationPreference>
+		<!-- optional: use every instruction set this CPU has (AVX2 etc.). The exe may then not run on older CPUs. -->
+		<IlcInstructionSet>native</IlcInstructionSet>
+	</PropertyGroup>
+	<ItemGroup>
     <None Update="example2.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
